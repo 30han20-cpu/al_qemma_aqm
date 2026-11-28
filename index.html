@@ -1,0 +1,2911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL QEMMA (AQM) | القمة للخدمات المالية الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aqm: {
+              navy: '#101C35',
+              midnight: '#0A1224',
+              slate: '#172647',
+              gold: '#D4AF37',
+              goldLight: '#E8C85E',
+              goldDark: '#AA8820',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --aqm-navy: #101C35;
+      --aqm-midnight: #0A1224;
+      --aqm-gold: #D4AF37;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Gold Metallic Gradients & Glassmorphism */
+    .gold-gradient {
+      background: linear-gradient(135deg, #E8C85E 0%, #D4AF37 50%, #AA8820 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #F3D97E 0%, #D4AF37 55%, #B69225 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .navy-royal-bg {
+      background: radial-gradient(circle at 80% 15%, #1D315C 0%, #101C35 48%, #091020 100%);
+    }
+    .glass-navy {
+      background: rgba(16, 28, 53, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+    }
+    .gold-border-subtle {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .card-3d-vault {
+      background: linear-gradient(135deg, #162647 0%, #0B1428 60%, #1C2E54 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 25px 50px -12px rgba(10, 18, 36, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Subtle Geometric Background Grid */
+    .geo-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Print Stylesheet for Smart Bank Statement */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-statement-area,
+      #printable-statement-area * {
+        visibility: visible !important;
+      }
+      #printable-statement-area {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 10mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        z-index: 99999 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-aqm-gold selection:text-aqm-navy">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed top-5 ltr:right-5 rtl:left-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Regulatory MVP / Sandbox Transparency Strip -->
+  <div class="no-print bg-aqm-midnight text-slate-200 border-b border-aqm-gold/30 px-4 py-2 text-[11px] sm:text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-aqm-gold/20 text-aqm-gold font-extrabold border border-aqm-gold/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-aqm-gold animate-pulse"></span>
+          <span data-i18n="mvpBadge">DEMO / MVP SANDBOX</span>
+        </span>
+        <span class="text-slate-300" data-i18n="mvpNotice">
+          بيئة تشغيل تجريبية (MVP) — جميع الأرصدة والحسابات والتحويلات وكشوف الحساب المعروضة هي بيانات محاكاة توضيحية وليست أموالاً حقيقية.
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="quickDemoLogin('user')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-aqm-gold hover:text-aqm-navy text-white font-bold transition text-[11px]" data-i18n="quickUserDemo">
+          دخول سريع: لوحة المستخدم
+        </button>
+        <button onclick="quickDemoLogin('admin')" class="px-2.5 py-1 rounded-lg bg-aqm-gold/20 hover:bg-aqm-gold text-aqm-gold hover:text-aqm-navy border border-aqm-gold/40 font-bold transition text-[11px]" data-i18n="quickAdminDemo">
+          دخول سريع: لوحة الإدارة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC LANDING PAGE & CORPORATE PORTAL                        -->
+  <!-- ===================================================================== -->
+  <div id="view-public" class="flex-1 flex flex-col">
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-aqm-navy/95 backdrop-blur-md border-b border-aqm-gold/20 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Custom SVG AQM Logo -->
+        <a href="#" onclick="showPublicSection('home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-aqm-midnight border border-aqm-gold/50 flex items-center justify-center shadow-lg group-hover:border-aqm-gold transition">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 35,12 35,28 20,37 5,28 5,12" stroke="#D4AF37" stroke-width="2.2" fill="rgba(212,175,55,0.08)"/>
+              <path d="M13 27L20 11L27 27M15.5 22H24.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="20" cy="31" r="2" fill="#D4AF37"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg sm:text-xl font-black tracking-wider text-white">AL QEMMA</span>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-aqm-gold text-aqm-navy">AQM</span>
+            </div>
+            <p class="text-[11px] text-aqm-goldLight font-semibold" data-i18n="brandArabicSub">القمة للخدمات المالية الرقمية</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
+          <a href="#services" class="hover:text-aqm-gold transition" data-i18n="navServices">الخدمات الرئيسية</a>
+          <a href="#features" class="hover:text-aqm-gold transition" data-i18n="navFeatures">المميزات</a>
+          <a href="#security" class="hover:text-aqm-gold transition" data-i18n="navSecurity">الأمان والحماية</a>
+          <a href="#fx-section" class="hover:text-aqm-gold transition" data-i18n="navRates">أسعار العملات</a>
+          <a href="#faq-section" class="hover:text-aqm-gold transition" data-i18n="navFaq">الأسئلة الشائعة</a>
+          <button onclick="openCorporateModal('about')" class="hover:text-aqm-gold transition" data-i18n="navAbout">عن القمة</button>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + Auth Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-aqm-goldLight flex items-center gap-1.5 transition" title="Switch Language">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+            <span id="lang-toggle-label">EN</span>
+          </button>
+
+          <button onclick="openAuthModal('login')" class="px-3.5 sm:px-4 py-2 rounded-xl border border-aqm-gold/50 text-white hover:bg-aqm-gold/15 text-xs sm:text-sm font-bold transition" data-i18n="btnLogin">
+            تسجيل الدخول
+          </button>
+
+          <button onclick="openAuthModal('register')" class="px-4 sm:px-5 py-2 rounded-xl gold-gradient text-aqm-navy hover:opacity-95 text-xs sm:text-sm font-extrabold shadow-lg shadow-aqm-gold/20 transition" data-i18n="btnRegister">
+            إنشاء حساب
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="navy-royal-bg geo-pattern text-white relative overflow-hidden pt-12 pb-20 lg:py-24 border-b border-aqm-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aqm-gold/15 border border-aqm-gold/40 text-aqm-goldLight text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-aqm-gold"></span>
+            <span data-i18n="heroEyebrow">منصة التكنولوجيا المالية العالمية الموحدة • OPEN BANKING & CROSS-BORDER</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+              <span class="block text-white">Your Money.</span>
+              <span class="block gold-text">Your World.</span>
+            </h1>
+            <p class="text-xl sm:text-2xl font-bold text-slate-200" data-i18n="heroSubtitle">
+              Manage Your Financial Life in One Place. — أدر حياتك المالية وحساباتك العالمية من مكان واحد.
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDescription">
+            تربطك منصة القمة (AL QEMMA - AQM) بحساباتك البنكية ومحافظك الإلكترونية محليًا وعالميًا عبر واجهة موحدة فائقة الأمان، مع تحويلات فورية، أسعار صرف شفافة، وإصدار كشوف حسابات ذكية موثقة إلكترونيًا.
+          </p>
+
+          <!-- Primary & Secondary Hero CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="openAuthModal('register')" class="px-7 py-4 rounded-2xl gold-gradient text-aqm-navy font-black text-sm sm:text-base shadow-xl shadow-aqm-gold/25 hover:scale-[1.02] transition flex items-center gap-2">
+              <span data-i18n="heroCtaPrimary">إنشاء حساب رقمي مجاني</span>
+              <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+
+            <button onclick="quickDemoLogin('user')" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition flex items-center gap-2">
+              <svg class="w-5 h-5 text-aqm-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span data-i18n="heroCtaDemo">استكشاف لوحة المستخدم (Demo)</span>
+            </button>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-aqm-gold">+50</p>
+              <p class="text-xs text-slate-300" data-i18n="statCountries">دولة وممر تحويل دولي</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-white">ISO 27001</p>
+              <p class="text-xs text-slate-300" data-i18n="statSecurity">معايير تشفير وحوكمة مصرفية</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-aqm-gold">24/7</p>
+              <p class="text-xs text-slate-300" data-i18n="statStatements">كشوف حسابات ذكية موثقة</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Floating 3D Vault Card & Instant FX Simulator -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Virtual Executive Card -->
+          <div class="card-3d-vault rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-aqm-gold/20 border border-aqm-gold/50 flex items-center justify-center text-aqm-gold font-black text-sm">
+                  AQM
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold tracking-widest text-aqm-gold">AL QEMMA GLOBAL</p>
+                  <p class="text-[10px] text-slate-300">MULTI-CURRENCY UNIFIED VAULT (DEMO)</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">
+                OPEN BANKING ACTIVE
+              </span>
+            </div>
+
+            <div class="mb-6">
+              <p class="text-xs text-slate-400" data-i18n="heroCardBalanceLabel">إجمالي الأرصدة الموحدة (بيانات تجريبية)</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-3xl sm:text-4xl font-black text-white tracking-tight">$148,920.00</span>
+                <span class="text-xs font-bold text-aqm-gold">USD EQV.</span>
+              </div>
+            </div>
+
+            <!-- Linked Institutions Mini Pills -->
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                <p class="text-slate-400">CIB Egypt</p>
+                <p class="font-extrabold text-white mt-0.5">EGP 1,850,000</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                <p class="text-slate-400">Al Rajhi KSA</p>
+                <p class="font-extrabold text-white mt-0.5">SAR 195,400</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                <p class="text-slate-400">Emirates NBD</p>
+                <p class="font-extrabold text-white mt-0.5">AED 218,500</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Hero FX Converter Widget -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 text-slate-900 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-aqm-navy flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-aqm-gold"></span>
+                <span data-i18n="heroFxTitle">حاسبة الصرف الفورية (Demo Rates)</span>
+              </h3>
+              <span class="text-[11px] font-bold text-slate-500" id="hero-fx-rate-badge" dir="ltr">1 USD = 49.50 EGP</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                <label class="text-[11px] font-bold text-slate-500 block mb-1" data-i18n="fxYouSend">المبلغ المُرسَل</label>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="hero-fx-amount" value="1000" min="1" oninput="updateHeroFx()" class="w-full bg-transparent font-black text-base text-aqm-navy focus:outline-none" />
+                  <select id="hero-fx-from" onchange="updateHeroFx()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold text-aqm-navy">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="SAR">SAR</option>
+                    <option value="AED">AED</option>
+                    <option value="EGP">EGP</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bg-aqm-navy/5 p-3 rounded-2xl border border-aqm-gold/40">
+                <label class="text-[11px] font-bold text-slate-500 block mb-1" data-i18n="fxRecipientGets">المبلغ المُستلَم تقديرياً</label>
+                <div class="flex items-center gap-2">
+                  <span id="hero-fx-result" class="w-full font-black text-base text-aqm-navy">49,500.00</span>
+                  <select id="hero-fx-to" onchange="updateHeroFx()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold text-aqm-navy">
+                    <option value="EGP" selected>EGP</option>
+                    <option value="SAR">SAR</option>
+                    <option value="AED">AED</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE 5 SERVICES PILLARS SECTION -->
+    <section id="services" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <span class="text-xs font-extrabold tracking-widest uppercase text-aqm-goldDark bg-aqm-gold/15 px-3.5 py-1.5 rounded-full" data-i18n="servicesTag">
+            الركائز الخمس لمنظومة القمة المالية
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-aqm-navy" data-i18n="servicesHeading">
+            خدمات مالية رقمية متكاملة بمعايير عالمية
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600" data-i18n="servicesSubheading">
+            صُممت منصة AL QEMMA لتمنح الأفراد والشركات تحكمًا مركزيًا في الحسابات البنكية، التحويلات المحلية والدولية، وكشوف الحسابات الموثقة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Pillar 1: Bank Account Management -->
+          <div class="group rounded-3xl p-7 bg-slate-50 hover:bg-aqm-navy text-slate-900 hover:text-white border border-slate-200 hover:border-aqm-gold/50 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-aqm-navy group-hover:bg-aqm-gold text-aqm-gold group-hover:text-aqm-navy flex items-center justify-center transition">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg>
+                </div>
+                <span class="text-[10px] font-extrabold tracking-wider uppercase text-aqm-goldDark group-hover:text-aqm-gold">01 • OPEN BANKING</span>
+              </div>
+              <h3 class="text-lg font-black mb-1">BANK ACCOUNT MANAGEMENT</h3>
+              <h4 class="text-sm font-bold text-aqm-goldDark group-hover:text-aqm-goldLight mb-3" data-i18n="srv1Title">إدارة الحسابات البنكية الموحدة</h4>
+              <ul class="space-y-2 text-xs text-slate-600 group-hover:text-slate-300">
+                <li data-i18n="srv1Item1">• ربط الحسابات البنكية عبر تكاملات مصرفية رسمية (API).</li>
+                <li data-i18n="srv1Item2">• عرض الحسابات المرتبطة ومتابعة الأرصدة المتاحة لحظيًا.</li>
+                <li data-i18n="srv1Item3">• استعراض سجل المعاملات المالية الموحد من مكان واحد.</li>
+              </ul>
+            </div>
+            <button onclick="quickDemoLogin('user', 'overview')" class="mt-6 text-xs font-extrabold text-aqm-navy group-hover:text-aqm-gold inline-flex items-center gap-1.5" data-i18n="exploreService">
+              <span>تجربة الخدمة في المنصة</span>
+              <span>←</span>
+            </button>
+          </div>
+
+          <!-- Pillar 2: Local Transfers -->
+          <div class="group rounded-3xl p-7 bg-slate-50 hover:bg-aqm-navy text-slate-900 hover:text-white border border-slate-200 hover:border-aqm-gold/50 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-aqm-navy group-hover:bg-aqm-gold text-aqm-gold group-hover:text-aqm-navy flex items-center justify-center transition">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <span class="text-[10px] font-extrabold tracking-wider uppercase text-aqm-goldDark group-hover:text-aqm-gold">02 • INSTANT LOCAL</span>
+              </div>
+              <h3 class="text-lg font-black mb-1">LOCAL TRANSFERS</h3>
+              <h4 class="text-sm font-bold text-aqm-goldDark group-hover:text-aqm-goldLight mb-3" data-i18n="srv2Title">التحويلات المحلية والمحافظ الإلكترونية</h4>
+              <ul class="space-y-2 text-xs text-slate-600 group-hover:text-slate-300">
+                <li data-i18n="srv2Item1">• التحويل الفوري بين الحسابات البنكية المحلية.</li>
+                <li data-i18n="srv2Item2">• التحويل المباشر إلى المحافظ الإلكترونية وعناوين الدفع.</li>
+                <li data-i18n="srv2Item3">• استقبال الأموال ومتابعة حالة التحويل وسجل العمليات.</li>
+              </ul>
+            </div>
+            <button onclick="quickDemoLogin('user', 'local')" class="mt-6 text-xs font-extrabold text-aqm-navy group-hover:text-aqm-gold inline-flex items-center gap-1.5" data-i18n="exploreService">
+              <span>تجربة الخدمة في المنصة</span>
+              <span>←</span>
+            </button>
+          </div>
+
+          <!-- Pillar 3: International Transfers -->
+          <div class="group rounded-3xl p-7 bg-slate-50 hover:bg-aqm-navy text-slate-900 hover:text-white border border-slate-200 hover:border-aqm-gold/50 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-aqm-navy group-hover:bg-aqm-gold text-aqm-gold group-hover:text-aqm-navy flex items-center justify-center transition">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                </div>
+                <span class="text-[10px] font-extrabold tracking-wider uppercase text-aqm-goldDark group-hover:text-aqm-gold">03 • GLOBAL CORRIDORS</span>
+              </div>
+              <h3 class="text-lg font-black mb-1">INTERNATIONAL TRANSFERS</h3>
+              <h4 class="text-sm font-bold text-aqm-goldDark group-hover:text-aqm-goldLight mb-3" data-i18n="srv3Title">التحويلات الدولية عبر شركاء مرخصين</h4>
+              <ul class="space-y-2 text-xs text-slate-600 group-hover:text-slate-300">
+                <li data-i18n="srv3Item1">• إرسال واستقبال الحوالات الدولية بعملات متعددة.</li>
+                <li data-i18n="srv3Item2">• عرض سعر الصرف والرسوم بشفافية كاملة قبل التأكيد.</li>
+                <li data-i18n="srv3Item3">• تتبع مسار الحوالة خطوة بخطوة ومعرفة حالتها اللحظية.</li>
+              </ul>
+            </div>
+            <button onclick="quickDemoLogin('user', 'international')" class="mt-6 text-xs font-extrabold text-aqm-navy group-hover:text-aqm-gold inline-flex items-center gap-1.5" data-i18n="exploreService">
+              <span>تجربة الخدمة في المنصة</span>
+              <span>←</span>
+            </button>
+          </div>
+
+          <!-- Pillar 4: Smart Bank Statements -->
+          <div class="group rounded-3xl p-7 bg-slate-50 hover:bg-aqm-navy text-slate-900 hover:text-white border border-slate-200 hover:border-aqm-gold/50 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-aqm-navy group-hover:bg-aqm-gold text-aqm-gold group-hover:text-aqm-navy flex items-center justify-center transition">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <span class="text-[10px] font-extrabold tracking-wider uppercase text-aqm-goldDark group-hover:text-aqm-gold">04 • E-STATEMENTS</span>
+              </div>
+              <h3 class="text-lg font-black mb-1">SMART BANK STATEMENTS</h3>
+              <h4 class="text-sm font-bold text-aqm-goldDark group-hover:text-aqm-goldLight mb-3" data-i18n="srv4Title">مركز كشوف الحسابات الذكية</h4>
+              <ul class="space-y-2 text-xs text-slate-600 group-hover:text-slate-300">
+                <li data-i18n="srv4Item1">• طلب كشف حساب بنكي أو كشف معاملات موحد للحسابات المرتبطة.</li>
+                <li data-i18n="srv4Item2">• تحديد الفترة الزمنية وتحميل المستندات بصيغة PDF للطباعة.</li>
+                <li data-i18n="srv4Item3">• التحقق من المستندات والتوقيعات الإلكترونية وحفظ الأرشيف.</li>
+              </ul>
+            </div>
+            <button onclick="quickDemoLogin('user', 'statements')" class="mt-6 text-xs font-extrabold text-aqm-navy group-hover:text-aqm-gold inline-flex items-center gap-1.5" data-i18n="exploreService">
+              <span>تجربة الخدمة في المنصة</span>
+              <span>←</span>
+            </button>
+          </div>
+
+          <!-- Pillar 5: Currency Exchange -->
+          <div class="group rounded-3xl p-7 bg-slate-50 hover:bg-aqm-navy text-slate-900 hover:text-white border border-slate-200 hover:border-aqm-gold/50 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-7">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-aqm-navy group-hover:bg-aqm-gold text-aqm-gold group-hover:text-aqm-navy flex items-center justify-center transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                  </div>
+                  <span class="text-[10px] font-extrabold tracking-wider uppercase text-aqm-goldDark group-hover:text-aqm-gold">05 • LIVE FX ENGINE</span>
+                </div>
+                <h3 class="text-lg font-black mb-1">CURRENCY EXCHANGE</h3>
+                <h4 class="text-sm font-bold text-aqm-goldDark group-hover:text-aqm-goldLight mb-3" data-i18n="srv5Title">أسعار العملات والتحويل الذكي</h4>
+                <p class="text-xs text-slate-600 group-hover:text-slate-300 leading-relaxed mb-4" data-i18n="srv5Desc">
+                  تابع أسعار الصرف العالمية لحظة بلحظة، واستخدم حاسبة تحويل العملات الدقيقة للعملات الدولية الرئيسية والعربية مع مؤشرات التغير اليومي.
+                </p>
+                <button onclick="quickDemoLogin('user', 'fx')" class="text-xs font-extrabold text-aqm-navy group-hover:text-aqm-gold inline-flex items-center gap-1.5" data-i18n="exploreService">
+                  <span>فتح لوحة أسعار العملات</span>
+                  <span>←</span>
+                </button>
+              </div>
+              <div class="md:col-span-5 bg-white group-hover:bg-white/10 rounded-2xl p-4 border border-slate-200 group-hover:border-white/15 space-y-2.5 text-xs">
+                <div class="flex justify-between items-center border-b border-slate-100 group-hover:border-white/10 pb-2">
+                  <span class="font-bold">USD / EGP</span>
+                  <span class="font-mono font-black text-emerald-600 group-hover:text-emerald-300">49.50 ▲</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-slate-100 group-hover:border-white/10 pb-2">
+                  <span class="font-bold">EUR / USD</span>
+                  <span class="font-mono font-black text-emerald-600 group-hover:text-emerald-300">1.086 ▲</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-slate-100 group-hover:border-white/10 pb-2">
+                  <span class="font-bold">GBP / USD</span>
+                  <span class="font-mono font-black text-rose-600 group-hover:text-rose-300">1.269 ▼</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">SAR / EGP</span>
+                  <span class="font-mono font-black text-emerald-600 group-hover:text-emerald-300">13.20 ▲</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM ADVANTAGES & ENTERPRISE SECURITY ARCHITECTURE -->
+    <section id="features" class="py-20 bg-slate-50 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Advantages Grid -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-black text-aqm-navy" data-i18n="advTitle">لماذا يختار القادة والمؤسسات منصة AL QEMMA؟</h2>
+            <p class="text-sm text-slate-600 mt-2" data-i18n="advSub">بنية تقنية مصممة للتوسع العالمي مع تجربة استخدام فائقة السلاسة.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-aqm-navy text-aqm-gold flex items-center justify-center font-black mb-4">API</div>
+              <h3 class="font-extrabold text-aqm-navy text-sm mb-1.5" data-i18n="adv1Title">بنية API قابلة للتكامل</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="adv1Desc">جاهزة للربط المباشر مع البنوك ومزودي خدمات الدفع المرخصين وتطبيقات الهواتف الذكية مستقبلاً.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-aqm-navy text-aqm-gold flex items-center justify-center font-black mb-4">PDF</div>
+              <h3 class="font-extrabold text-aqm-navy text-sm mb-1.5" data-i18n="adv2Title">توثيق رقمي لكشوف الحساب</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="adv2Desc">كل مستند يصدر برمز تحقق مشفر (QR & Verification Hash) وتوقيع إلكتروني قابل للتحقق الفوري.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-aqm-navy text-aqm-gold flex items-center justify-center font-black mb-4">RBAC</div>
+              <h3 class="font-extrabold text-aqm-navy text-sm mb-1.5" data-i18n="adv3Title">حوكمة وصلاحيات متقدمة</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="adv3Desc">فصل تام بين صلاحيات المستخدمين ولوحة الإدارة والامتثال مع سجل تدقيق غير قابل للتعديل.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-aqm-navy text-aqm-gold flex items-center justify-center font-black mb-4">24/7</div>
+              <h3 class="font-extrabold text-aqm-navy text-sm mb-1.5" data-i18n="adv4Title">واجهة عالمية ثنائية اللغة</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="adv4Desc">دعم كامل للغتين العربية (RTL) والإنجليزية (LTR) بتصميم متجاوب يناسب جميع الشاشات.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Architecture Banner -->
+        <div id="security" class="navy-royal-bg rounded-3xl p-8 sm:p-10 text-white border border-aqm-gold/35 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span data-i18n="secBadge">الأمان والحماية المصرفية • ZERO-KNOWLEDGE ARCHITECTURE</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-white" data-i18n="secTitle">أمانك المالي أولوية قصوى بلا تنازلات</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="secDesc">
+              تلتزم منصة AL QEMMA بعدم تخزين أرقام البطاقات البنكية أو كلمات مرور الإنترنت البنكي مطلقًا. تتم كافة عمليات الربط عبر تفويضات Open Banking رمزية مشفرة (Tokenized OAuth2) مع مصادقة ثنائية (2FA) ومراقبة مستمرة للامتثال (KYC/AML).
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">AES-256 Encryption</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">Zero Credential Storage</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">PSD2 / Open Banking Ready</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">Immutable Audit Trail</span>
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <button onclick="openCorporateModal('security')" class="w-full py-3.5 px-5 rounded-2xl gold-gradient text-aqm-navy font-black text-sm shadow-lg hover:opacity-95 transition" data-i18n="secCenterBtn">
+              زيارة مركز الأمان والحماية
+            </button>
+            <button onclick="openCorporateModal('privacy')" class="w-full py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition" data-i18n="privacyBtn">
+              سياسة الخصوصية وحماية البيانات
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CURRENCY RATES BOARD -->
+    <section id="fx-section" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl font-black text-aqm-navy" data-i18n="fxBoardTitle">أسعار العملات الدولية (مؤشرات توضيحية)</h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="fxBoardSub">تتحدث هذه الأسعار تلقائيًا مع إعدادات لوحة الإدارة في بيئة العرض التجريبية</p>
+          </div>
+          <button onclick="quickDemoLogin('user', 'fx')" class="px-4 py-2.5 rounded-xl bg-aqm-navy text-aqm-gold text-xs font-extrabold hover:opacity-95 transition" data-i18n="openFullFx">
+            فتح حاسبة العملات المتقدمة ←
+          </button>
+        </div>
+
+        <div id="public-fx-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <!-- Populated dynamically from state.fxRates -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section id="faq-section" class="py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-black text-aqm-navy" data-i18n="faqTitle">الأسئلة الشائعة (FAQ)</h2>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="faqSub">إجابات واضحة حول آلية عمل منصة AL QEMMA وحماية البيانات وطبيعة النسخة التجريبية</p>
+        </div>
+
+        <div id="faq-accordion" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CORPORATE FOOTER -->
+    <footer class="bg-aqm-midnight text-slate-300 border-t border-aqm-gold/30 pt-14 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl font-black text-white">AL QEMMA</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-aqm-gold text-aqm-navy">AQM</span>
+            </div>
+            <p class="text-xs text-aqm-gold font-bold">Your Money. Your World.</p>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerDesc">
+              القمة للخدمات المالية الرقمية — منصة تكنولوجيا مالية موحدة لإدارة الحسابات والتحويلات المحلية والدولية وكشوف الحسابات الإلكترونية.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-white font-extrabold text-sm mb-3" data-i18n="footerServices">الخدمات</h4>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li><button onclick="quickDemoLogin('user', 'overview')" class="hover:text-aqm-gold transition">Bank Account Management</button></li>
+              <li><button onclick="quickDemoLogin('user', 'local')" class="hover:text-aqm-gold transition">Local Transfers</button></li>
+              <li><button onclick="quickDemoLogin('user', 'international')" class="hover:text-aqm-gold transition">International Transfers</button></li>
+              <li><button onclick="quickDemoLogin('user', 'statements')" class="hover:text-aqm-gold transition">Smart Bank Statements</button></li>
+              <li><button onclick="quickDemoLogin('user', 'fx')" class="hover:text-aqm-gold transition">Currency Exchange</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-extrabold text-sm mb-3" data-i18n="footerCompany">الشركة والسياسات</h4>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li><button onclick="openCorporateModal('about')" class="hover:text-aqm-gold transition" data-i18n="linkAbout">عن القمة (About AL QEMMA)</button></li>
+              <li><button onclick="openCorporateModal('security')" class="hover:text-aqm-gold transition" data-i18n="linkSecurity">مركز الأمان (Security Center)</button></li>
+              <li><button onclick="openCorporateModal('privacy')" class="hover:text-aqm-gold transition" data-i18n="linkPrivacy">سياسة الخصوصية (Privacy Policy)</button></li>
+              <li><button onclick="openCorporateModal('terms')" class="hover:text-aqm-gold transition" data-i18n="linkTerms">الشروط والأحكام (Terms & Conditions)</button></li>
+              <li><button onclick="openCorporateModal('help')" class="hover:text-aqm-gold transition" data-i18n="linkHelp">مركز المساعدة (Help Center)</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-extrabold text-sm mb-3" data-i18n="footerContact">تواصل معنا</h4>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li>Cairo Financial District • Dubai DIFC • Riyadh KAFD</li>
+              <li dir="ltr" class="text-aqm-goldLight font-mono">support@alqemma-fintech.demo</li>
+              <li dir="ltr" class="font-mono">+20 2 2461 8900 / +971 4 312 9000</li>
+              <li class="pt-2">
+                <button onclick="openCorporateModal('contact')" class="px-4 py-2 rounded-xl bg-aqm-gold/20 hover:bg-aqm-gold text-aqm-gold hover:text-aqm-navy border border-aqm-gold/40 font-bold transition" data-i18n="btnContactUs">
+                  إرسال رسالة للدعم
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+          <p>© 2026 AL QEMMA (AQM) Digital Financial Services. All Rights Reserved.</p>
+          <p class="text-aqm-gold/90 font-semibold" data-i18n="footerDisclaimer">
+            تنويه تنظيمي: هذا الإصدار نموذج تشغيل أولي (MVP) لأغراض العرض والتجربة ولا يمثل مؤسسة مصرفية مرخصة لتلقي الودائع الحقيقية.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: USER DASHBOARD (لوحة تحكم المستخدم)                            -->
+  <!-- ===================================================================== -->
+  <div id="view-user-dashboard" class="hidden flex-1 flex flex-col lg:flex-row min-h-screen bg-slate-100">
+
+    <!-- User Sidebar -->
+    <aside class="no-print lg:w-72 bg-aqm-navy text-white flex flex-col justify-between border-e border-aqm-gold/20 shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-aqm-midnight border border-aqm-gold/50 flex items-center justify-center text-aqm-gold font-black text-sm">
+              AQM
+            </div>
+            <div>
+              <p class="font-black text-sm tracking-wide">AL QEMMA</p>
+              <p class="text-[10px] text-aqm-gold" data-i18n="userPortalTag">بوابة العملاء الرقمية</p>
+            </div>
+          </div>
+          <button onclick="logoutToPublic()" class="text-[11px] text-slate-300 hover:text-aqm-gold underline" data-i18n="exitHome">الرئيسية</button>
+        </div>
+
+        <!-- User Profile Mini Card -->
+        <div class="p-4 mx-4 mt-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full gold-gradient text-aqm-navy font-black flex items-center justify-center text-sm" id="user-avatar-initials">
+              KM
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-white truncate" id="user-sidebar-name">كريم المنصوري</p>
+              <div class="flex items-center gap-1 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-[10px] text-emerald-300 font-bold" id="user-kyc-badge">KYC موثق</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Navigation Menu -->
+        <nav class="p-4 space-y-1.5 text-xs font-bold">
+          <button onclick="switchUserTab('overview')" id="utab-overview" class="user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-aqm-gold text-aqm-navy font-extrabold transition">
+            <span>📊</span>
+            <span data-i18n="uNavOverview">ملخص الحسابات والمحفظة</span>
+          </button>
+          <button onclick="switchUserTab('local')" id="utab-local" class="user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>⚡</span>
+            <span data-i18n="uNavLocal">التحويل المحلي والمحافظ</span>
+          </button>
+          <button onclick="switchUserTab('international')" id="utab-international" class="user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>🌍</span>
+            <span data-i18n="uNavIntl">التحويل الدولي (SWIFT/Corridors)</span>
+          </button>
+          <button onclick="switchUserTab('statements')" id="utab-statements" class="user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>📄</span>
+            <span data-i18n="uNavStatements">مركز كشوف الحسابات والطباعة</span>
+          </button>
+          <button onclick="switchUserTab('fx')" id="utab-fx" class="user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>💱</span>
+            <span data-i18n="uNavFx">أسعار العملات والحاسبة</span>
+          </button>
+          <button onclick="switchUserTab('profile')" id="utab-profile" class="user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>🛡️</span>
+            <span data-i18n="uNavProfile">الملف الشخصي والتحقق (KYC)</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Switch to Admin Console Button -->
+      <div class="p-4 m-4 rounded-2xl bg-aqm-midnight border border-aqm-gold/30 space-y-2.5">
+        <p class="text-[11px] text-slate-300" data-i18n="switchAdminHint">هل تود مراجعة العمليات من منظور الإدارة؟</p>
+        <button onclick="quickDemoLogin('admin')" class="w-full py-2.5 rounded-xl bg-aqm-gold/20 hover:bg-aqm-gold text-aqm-gold hover:text-aqm-navy border border-aqm-gold/40 text-xs font-extrabold transition" data-i18n="switchAdminBtn">
+          الانتقال إلى لوحة الإدارة (Admin)
+        </button>
+      </div>
+    </aside>
+
+    <!-- User Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="no-print bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="user-topbar-title" class="text-base sm:text-lg font-black text-aqm-navy" data-i18n="uNavOverview">ملخص الحسابات والمحفظة</h1>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">DEMO MODE</span>
+          </div>
+          <p class="text-xs text-slate-500" data-i18n="uTopbarSub">بيانات محاكاة توضيحية لإدارة الحسابات والتحويلات الرقمية</p>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Language Toggle -->
+          <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-aqm-navy text-xs font-extrabold transition">
+            <span id="user-lang-label">EN</span>
+          </button>
+
+          <!-- Notifications Bell -->
+          <div class="relative">
+            <button onclick="toggleNotificationsDropdown()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-aqm-navy relative transition" title="Notifications">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-aqm-gold text-aqm-navy text-[10px] font-black flex items-center justify-center">3</span>
+            </button>
+            <!-- Notifications Dropdown -->
+            <div id="notifications-dropdown" class="hidden absolute ltr:right-0 rtl:left-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                <span class="text-xs font-extrabold text-aqm-navy" data-i18n="notifCenterTitle">مركز الإشعارات</span>
+                <button onclick="markAllNotificationsRead()" class="text-[11px] text-aqm-goldDark font-bold hover:underline" data-i18n="markRead">تحديد كمقروء</button>
+              </div>
+              <div id="notifications-list" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+
+          <button onclick="logoutToPublic()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold transition" data-i18n="btnLogout">
+            خروج
+          </button>
+        </div>
+      </header>
+
+      <!-- User Tabs Content Area -->
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- SUB-VIEW U1: OVERVIEW & LINKED ACCOUNTS -->
+        <div id="uview-overview" class="space-y-6">
+          <!-- Consolidated Balance & Quick Actions -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 card-3d-vault rounded-3xl p-6 sm:p-7 text-white flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-aqm-gold/20 text-aqm-gold text-[11px] font-extrabold border border-aqm-gold/40" data-i18n="demoBalanceBadge">
+                    إجمالي الأرصدة التجريبية الموحدة (USD Equivalent)
+                  </span>
+                  <h2 id="user-total-consolidated-usd" class="text-3xl sm:text-4xl font-black mt-3 tracking-tight">$148,920.00</h2>
+                  <p class="text-xs text-slate-300 mt-1" data-i18n="consolidatedSub">مُجمّع من 4 حسابات بنكية ومحافظ إلكترونية مرتبطة عبر Open Banking</p>
+                </div>
+                <button onclick="openLinkBankModal()" class="px-3.5 py-2 rounded-xl gold-gradient text-aqm-navy text-xs font-black shadow hover:opacity-95 transition shrink-0" data-i18n="btnLinkBank">
+                  + ربط حساب بنكي
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 pt-5 border-t border-white/15">
+                <button onclick="switchUserTab('local')" class="p-3 rounded-2xl bg-white/10 hover:bg-aqm-gold hover:text-aqm-navy text-center transition">
+                  <p class="text-xs font-extrabold" data-i18n="qaLocal">تحويل محلي</p>
+                </button>
+                <button onclick="switchUserTab('international')" class="p-3 rounded-2xl bg-white/10 hover:bg-aqm-gold hover:text-aqm-navy text-center transition">
+                  <p class="text-xs font-extrabold" data-i18n="qaIntl">تحويل دولي</p>
+                </button>
+                <button onclick="switchUserTab('statements')" class="p-3 rounded-2xl bg-white/10 hover:bg-aqm-gold hover:text-aqm-navy text-center transition">
+                  <p class="text-xs font-extrabold" data-i18n="qaStmt">كشف حساب</p>
+                </button>
+                <button onclick="switchUserTab('fx')" class="p-3 rounded-2xl bg-white/10 hover:bg-aqm-gold hover:text-aqm-navy text-center transition">
+                  <p class="text-xs font-extrabold" data-i18n="qaFx">تحويل عملات</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cash Flow Visual Summary -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-black text-aqm-navy" data-i18n="cashflowTitle">تحليل التدفقات المالية (Demo)</h3>
+                <span class="text-[11px] font-bold text-slate-400">Nov 2026</span>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-emerald-700" data-i18n="inflowLabel">إجمالي التدفقات الواردة</span>
+                    <span class="font-mono text-emerald-700">+$42,800.00</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width: 76%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-rose-700" data-i18n="outflowLabel">إجمالي التحويلات الصادرة</span>
+                    <span class="font-mono text-rose-700">-$14,350.00</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full bg-aqm-navy rounded-full" style="width: 34%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-500" data-i18n="openBankingStatus">حالة الربط المصرفي:</span>
+                <span class="font-extrabold text-emerald-700">4 / 4 Connected (OAuth2)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linked Bank Accounts Cards -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-black text-aqm-navy" data-i18n="linkedAccountsTitle">الحسابات البنكية والمحافظ المرتبطة (Demo Accounts)</h3>
+              <span class="text-xs text-slate-500" data-i18n="noCredentialsStored">لا يتم تخزين كلمات مرور الإنترنت البنكي</span>
+            </div>
+            <div id="user-linked-accounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Recent Transactions Table -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h3 class="text-base font-black text-aqm-navy" data-i18n="recentTxTitle">آخر المعاملات المالية</h3>
+              <button onclick="switchUserTab('statements')" class="text-xs font-extrabold text-aqm-goldDark hover:underline" data-i18n="viewAllInStmt">
+                استخراج كشف حساب شامل ←
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <th class="py-3 px-3 text-start" data-i18n="thRef">المرجع</th>
+                    <th class="py-3 px-3 text-start" data-i18n="thDate">التاريخ</th>
+                    <th class="py-3 px-3 text-start" data-i18n="thType">النوع</th>
+                    <th class="py-3 px-3 text-start" data-i18n="thCounterparty">الطرف الآخر</th>
+                    <th class="py-3 px-3 text-start" data-i18n="thAmount">المبلغ</th>
+                    <th class="py-3 px-3 text-start" data-i18n="thStatus">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="user-recent-tx-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW U2: LOCAL TRANSFERS -->
+        <div id="uview-local" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-[11px] font-extrabold text-aqm-goldDark uppercase">LOCAL TRANSFERS • SANDBOX SIMULATION</span>
+              <h2 class="text-xl font-black text-aqm-navy mt-1" data-i18n="localTransferHeading">إجراء تحويل محلي فوري</h2>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="localTransferSub">التحويل بين الحسابات البنكية المحلية أو إلى المحافظ الإلكترونية (محاكاة تجريبية)</p>
+            </div>
+
+            <form onsubmit="submitLocalTransfer(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblSourceAcc">الحساب المُرسِل</label>
+                <select id="local-src-acc" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-xs font-extrabold text-aqm-navy"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblDestType">جهة الاستلام</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
+                    <input type="radio" name="localDestType" value="bank" checked class="accent-aqm-navy" />
+                    <span data-i18n="destBankAcc">حساب بنكي محلي (IBAN / IPA)</span>
+                  </label>
+                  <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
+                    <input type="radio" name="localDestType" value="wallet" class="accent-aqm-navy" />
+                    <span data-i18n="destEWallet">محفظة إلكترونية (Mobile Wallet)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblRecipientName">اسم المستفيد</label>
+                  <input type="text" id="local-rec-name" required placeholder="مثال: أحمد سامي / Ahmed Sami" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblRecipientId">رقم الحساب / المحفظة / IPA</label>
+                  <input type="text" id="local-rec-id" required placeholder="EG380010... / 0100XXXXXXX" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-mono" dir="ltr" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblAmount">المبلغ المراد تحويله</label>
+                <input type="number" id="local-amount" required min="1" step="any" placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-black text-aqm-navy" />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-aqm-navy font-black text-sm shadow-lg hover:opacity-95 transition" data-i18n="btnExecuteLocal">
+                تنفيذ التحويل التجريبي الفوري
+              </button>
+            </form>
+          </div>
+
+          <!-- Live Transfer Status Tracker -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-aqm-navy text-white rounded-3xl p-6 border border-aqm-gold/30 shadow-xl space-y-4">
+              <h3 class="text-sm font-black text-aqm-gold" data-i18n="localTrackerTitle">متابعة حالة التحويل اللحظي</h3>
+              <div id="local-tracker-box" class="bg-white/5 rounded-2xl p-4 border border-white/10 text-xs space-y-3">
+                <p class="text-slate-300" data-i18n="trackerIdleMsg">قم بتنفيذ تحويل تجريبي لمشاهدة دورة حياة المعاملة والتسوية اللحظية هنا.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW U3: INTERNATIONAL TRANSFERS -->
+        <div id="uview-international" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-[11px] font-extrabold text-aqm-goldDark uppercase">CROSS-BORDER CORRIDORS • LICENSED PARTNER SIMULATION</span>
+              <h2 class="text-xl font-black text-aqm-navy mt-1" data-i18n="intlTransferHeading">إرسال حوالة دولية عبر شركاء مرخصين</h2>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="intlTransferSub">سعر صرف لحظي، رسوم شفافة، وتتبع كامل لمسار الحوالة الدولية</p>
+            </div>
+
+            <form onsubmit="submitIntlTransfer(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblSourceAcc">حساب الخصم</label>
+                  <select id="intl-src-acc" onchange="recalcIntlForm()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-extrabold text-aqm-navy"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblDestCountry">الدولة والعملة المستلمة</label>
+                  <select id="intl-corridor" onchange="recalcIntlForm()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-extrabold text-aqm-navy">
+                    <option value="AE|AED">🇦🇪 الإمارات العربية المتحدة (AED)</option>
+                    <option value="SA|SAR">🇸🇦 المملكة العربية السعودية (SAR)</option>
+                    <option value="US|USD">🇺🇸 الولايات المتحدة الأمريكية (USD)</option>
+                    <option value="GB|GBP">🇬🇧 المملكة المتحدة (GBP)</option>
+                    <option value="DE|EUR">🇩🇪 ألمانيا / الاتحاد الأوروبي (EUR)</option>
+                    <option value="EG|EGP">🇪🇬 جمهورية مصر العربية (EGP)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblSendAmount">المبلغ المُرسَل</label>
+                  <input type="number" id="intl-send-amount" value="1000" min="10" step="any" oninput="recalcIntlForm()" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-black text-aqm-navy" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblRecipientFull">اسم المستفيد الدولي</label>
+                  <input type="text" id="intl-rec-name" required placeholder="Johnathan Miller / طارق العتيبي" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">IBAN / Account Number</label>
+                  <input type="text" id="intl-rec-iban" required placeholder="AE07 0331 2345 6789 0123" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-mono uppercase" dir="ltr" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">SWIFT / BIC Code</label>
+                  <input type="text" id="intl-rec-swift" required placeholder="EBILAEAD" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-mono uppercase" dir="ltr" />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-aqm-navy font-black text-sm shadow-lg hover:opacity-95 transition" data-i18n="btnSendIntl">
+                تأكيد وإرسال الحوالة الدولية التجريبية
+              </button>
+            </form>
+          </div>
+
+          <!-- FX Breakdown & Corridor Tracker -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="navy-royal-bg text-white rounded-3xl p-6 border border-aqm-gold/35 shadow-xl space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-aqm-gold" data-i18n="fxBreakdownTitle">تفاصيل سعر الصرف والرسوم</span>
+                <span class="text-[11px] text-slate-300 font-mono" id="intl-rate-display" dir="ltr">1 USD = 3.6725 AED</span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                <p class="text-[11px] text-slate-300" data-i18n="netDelivered">صافي المبلغ الواصل للمستفيد:</p>
+                <p id="intl-net-receive" class="text-2xl sm:text-3xl font-black text-aqm-gold mt-1">3,672.50 AED</p>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between text-slate-300">
+                  <span data-i18n="partnerFee">رسوم الشريك الدولي المرخص:</span>
+                  <span id="intl-fee-display" class="font-mono font-bold text-white">12.00 USD</span>
+                </div>
+                <div class="flex justify-between text-slate-300 border-t border-white/10 pt-2">
+                  <span data-i18n="totalDebit">إجمالي الخصم التجريبي:</span>
+                  <span id="intl-total-debit" class="font-mono font-black text-aqm-goldLight">1,012.00 USD</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cross-Border Tracking Timeline -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
+              <h4 class="text-xs font-black text-aqm-navy uppercase" data-i18n="corridorTrackerTitle">تتبع الحوالات الدولية</h4>
+              <div id="intl-corridor-tracker" class="space-y-2.5 text-xs">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW U4: SMART BANK STATEMENTS CENTER -->
+        <div id="uview-statements" class="hidden space-y-6">
+          <!-- Statement Generator Form -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-[11px] font-extrabold text-aqm-goldDark uppercase">SMART BANK STATEMENTS • CRYPTOGRAPHIC VERIFICATION</span>
+                <h2 class="text-xl font-black text-aqm-navy mt-1" data-i18n="stmtCenterHeading">مركز كشوف الحسابات البنكية والمستندات الذكية</h2>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="stmtCenterSub">استخرج كشف حساب لحساب محدد أو كشف معاملات موحد لجميع الحسابات المرتبطة مع توقيع إلكتروني ورمز تحقق</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblStmtScope">نطاق كشف الحساب</label>
+                <select id="stmt-scope-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-extrabold text-aqm-navy">
+                  <option value="ALL">كشف معاملات موحد (جميع الحسابات)</option>
+                  <option value="ACC_CIB">CIB Egypt - EGP Account</option>
+                  <option value="ACC_RAJHI">Al Rajhi Bank - SAR Account</option>
+                  <option value="ACC_ENBD">Emirates NBD - AED Account</option>
+                  <option value="ACC_GLOBAL">AQM Global Vault - USD</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblFromDate">من تاريخ</label>
+                <input type="date" id="stmt-from-date" value="2026-11-01" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-bold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblToDate">إلى تاريخ</label>
+                <input type="date" id="stmt-to-date" value="2026-11-28" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-bold" />
+              </div>
+
+              <div class="flex items-end">
+                <button onclick="generateSmartStatement()" class="w-full py-2.5 px-4 rounded-xl gold-gradient text-aqm-navy font-black text-xs shadow hover:opacity-95 transition h-[42px]" data-i18n="btnGenerateStmt">
+                  إصدار كشف الحساب الذكي
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Document Verification Tool & Archive -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Document Archive Table -->
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h3 class="text-sm font-black text-aqm-navy" data-i18n="stmtArchiveTitle">سجل المستندات وكشوف الحسابات الصادرة</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                      <th class="py-2.5 px-3 text-start">Document ID</th>
+                      <th class="py-2.5 px-3 text-start" data-i18n="thScope">النطاق</th>
+                      <th class="py-2.5 px-3 text-start" data-i18n="thPeriod">الفترة</th>
+                      <th class="py-2.5 px-3 text-start">Verification Hash</th>
+                      <th class="py-2.5 px-3 text-start" data-i18n="thAction">الإجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stmt-archive-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Cryptographic Verification Lookup -->
+            <div class="lg:col-span-4 bg-aqm-navy text-white rounded-3xl p-6 border border-aqm-gold/30 shadow-xl space-y-4">
+              <h3 class="text-sm font-black text-aqm-gold" data-i18n="verifyDocTitle">التحقق من صحة المستندات والتوقيع الرقمي</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="verifyDocSub">
+                أدخل رقم المستند أو رمز التحقق الإلكتروني للتأكد من موثوقية كشف الحساب الصادر عن AL QEMMA.
+              </p>
+              <input type="text" id="verify-hash-input" placeholder="AQM-STMT-2026-8841" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-xs font-mono text-white placeholder:text-slate-400" dir="ltr" />
+              <button onclick="verifyStatementHash()" class="w-full py-2.5 rounded-xl bg-aqm-gold text-aqm-navy font-black text-xs hover:opacity-95 transition" data-i18n="btnVerifyHash">
+                فحص التوقيع الإلكتروني
+              </button>
+              <div id="verify-hash-result" class="hidden p-3 rounded-xl text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW U5: CURRENCY EXCHANGE -->
+        <div id="uview-fx" class="hidden space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <h2 class="text-xl font-black text-aqm-navy" data-i18n="fxCenterTitle">أسعار العملات الدولية وحاسبة التحويل</h2>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="fxCenterSub">مؤشرات أسعار الصرف التوضيحية المحدثة لحظيًا من محرك AL QEMMA FX</p>
+              </div>
+            </div>
+
+            <!-- Interactive Converter -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 items-end">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lblAmount">المبلغ</label>
+                <input type="number" id="dash-fx-amount" value="500" oninput="updateDashFx()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-black text-aqm-navy" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lblFrom">من</label>
+                  <select id="dash-fx-from" onchange="updateDashFx()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-extrabold">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="SAR">SAR</option>
+                    <option value="AED">AED</option>
+                    <option value="EGP">EGP</option>
+                    <option value="KWD">KWD</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lblTo">إلى</label>
+                  <select id="dash-fx-to" onchange="updateDashFx()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-extrabold">
+                    <option value="SAR" selected>SAR</option>
+                    <option value="AED">AED</option>
+                    <option value="EGP">EGP</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="KWD">KWD</option>
+                  </select>
+                </div>
+              </div>
+              <div class="bg-aqm-navy text-white p-3 rounded-xl border border-aqm-gold/40">
+                <span class="text-[10px] text-aqm-gold block" data-i18n="convertedResult">النتيجة التقديرية</span>
+                <span id="dash-fx-output" class="text-lg font-black">1,875.00 SAR</span>
+              </div>
+            </div>
+
+            <!-- FX Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="bg-aqm-navy text-white">
+                    <th class="py-3 px-4 text-start" data-i18n="thCurrency">العملة</th>
+                    <th class="py-3 px-4 text-start">Code</th>
+                    <th class="py-3 px-4 text-start" data-i18n="thRateUsd">السعر مقابل الدولار (1 USD)</th>
+                    <th class="py-3 px-4 text-start" data-i18n="thChange24">التغير 24 ساعة</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-fx-table-body" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW U6: PROFILE, KYC & PERSONAL SETTINGS -->
+        <div id="uview-profile" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-black text-aqm-navy" data-i18n="profileInfoTitle">الملف الشخصي والإعدادات الأمنية</h3>
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between">
+                <span class="text-slate-500" data-i18n="lblFullName">الاسم الكامل:</span>
+                <strong class="text-aqm-navy" id="prof-name">كريم المنصوري / Kareem Al-Mansoori</strong>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between">
+                <span class="text-slate-500" data-i18n="lblEmail">البريد الإلكتروني:</span>
+                <strong class="text-aqm-navy font-mono" id="prof-email">kareem.demo@alqemma.com</strong>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-500" data-i18n="lbl2fa">المصادقة الثنائية (2FA):</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">مفعّلة (Authenticator)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-aqm-navy" data-i18n="kycTitle">التحقق من الهوية الرقمية (e-KYC)</h3>
+              <span id="prof-kyc-status" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Verified • مكتمل</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="kycDesc">
+              يتطلب رفع سقف التحويلات الدولية وإصدار كشوف الحسابات المعتمدة إتمام التحقق من الهوية الرقمية. يمكنك محاكاة إرسال طلب تحديث بيانات KYC للإدارة أدناه.
+            </p>
+            <button onclick="submitDemoKycUpdate()" class="px-5 py-2.5 rounded-xl bg-aqm-navy text-aqm-gold text-xs font-extrabold hover:opacity-95 transition" data-i18n="btnSubmitKyc">
+              إرسال طلب تحديث التحقق من الهوية (Demo KYC)
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: ADMIN DASHBOARD (لوحة الإدارة والحوكمة)                        -->
+  <!-- ===================================================================== -->
+  <div id="view-admin-dashboard" class="hidden flex-1 flex flex-col lg:flex-row min-h-screen bg-slate-100">
+
+    <!-- Admin Sidebar -->
+    <aside class="no-print lg:w-72 bg-aqm-midnight text-white flex flex-col justify-between border-e border-aqm-gold/30 shrink-0">
+      <div>
+        <div class="p-5 border-b border-aqm-gold/20 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl gold-gradient text-aqm-navy flex items-center justify-center font-black text-sm">
+              AQM
+            </div>
+            <div>
+              <p class="font-black text-sm tracking-wide text-aqm-gold">ADMIN CONSOLE</p>
+              <p class="text-[10px] text-slate-300" data-i18n="adminPortalSub">لوحة التحكم والحوكمة المركزية</p>
+            </div>
+          </div>
+          <button onclick="logoutToPublic()" class="text-[11px] text-slate-400 hover:text-aqm-gold underline" data-i18n="exitHome">الرئيسية</button>
+        </div>
+
+        <nav class="p-4 space-y-1.5 text-xs font-bold">
+          <button onclick="switchAdminTab('analytics')" id="atab-analytics" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-aqm-gold text-aqm-navy font-extrabold transition">
+            <span>📈</span>
+            <span data-i18n="aNavAnalytics">التقارير والإحصائيات التنفيذية</span>
+          </button>
+          <button onclick="switchAdminTab('users')" id="atab-users" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>👥</span>
+            <span data-i18n="aNavUsers">إدارة المستخدمين والصلاحيات (RBAC)</span>
+          </button>
+          <button onclick="switchAdminTab('kyc')" id="atab-kyc" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>🪪</span>
+            <span data-i18n="aNavKyc">مراجعة طلبات التحقق من الهوية</span>
+          </button>
+          <button onclick="switchAdminTab('transfers')" id="atab-transfers" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>🌐</span>
+            <span data-i18n="aNavTransfers">متابعة التحويلات والحسابات المرتبطة</span>
+          </button>
+          <button onclick="switchAdminTab('statements')" id="atab-statements" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>📑</span>
+            <span data-i18n="aNavStatements">إدارة طلبات كشوف الحسابات</span>
+          </button>
+          <button onclick="switchAdminTab('currencies')" id="atab-currencies" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>💱</span>
+            <span data-i18n="aNavCurrencies">إدارة العملات وأسعار الصرف</span>
+          </button>
+          <button onclick="switchAdminTab('support')" id="atab-support" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
+            <span>🛡️</span>
+            <span data-i18n="aNavSupport">الشكاوى والدعم وسجل العمليات</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 m-4 rounded-2xl bg-aqm-navy border border-aqm-gold/30 space-y-2">
+        <p class="text-[11px] text-slate-300" data-i18n="switchUserHint">معاينة تجربة العميل المباشرة:</p>
+        <button onclick="quickDemoLogin('user')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-aqm-gold text-white hover:text-aqm-navy text-xs font-extrabold transition" data-i18n="switchUserBtn">
+          الانتقال إلى لوحة المستخدم
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="admin-topbar-title" class="text-base sm:text-lg font-black text-aqm-navy" data-i18n="aNavAnalytics">التقارير والإحصائيات التنفيذية</h1>
+            <span class="px-2 py-0.5 rounded bg-aqm-navy text-aqm-gold text-[10px] font-extrabold">SUPER ADMIN SANDBOX</span>
+          </div>
+          <p class="text-xs text-slate-500" data-i18n="aTopbarSub">مراقبة المنصة، الامتثال، الصلاحيات، وسجل التدقيق المركزي</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-aqm-navy text-xs font-extrabold">
+            <span id="admin-lang-label">EN</span>
+          </button>
+          <button onclick="logoutToPublic()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold" data-i18n="btnLogout">
+            خروج
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- ADMIN TAB 1: EXECUTIVE ANALYTICS & REPORTS -->
+        <div id="aview-analytics" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiUsers">إجمالي المستخدمين المسجلين</span>
+              <p class="text-2xl font-black text-aqm-navy mt-1" id="kpi-users-count">12,480</p>
+              <span class="text-[11px] font-bold text-emerald-600">+14.2% هذا الشهر (Demo)</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiVolume">حجم التحويلات التجريبية</span>
+              <p class="text-2xl font-black text-aqm-navy mt-1" id="kpi-tx-volume">$4,820,500</p>
+              <span class="text-[11px] font-bold text-aqm-goldDark">Local & Cross-Border</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiKyc">طلبات KYC قيد المراجعة</span>
+              <p class="text-2xl font-black text-amber-600 mt-1" id="kpi-pending-kyc">2</p>
+              <span class="text-[11px] font-bold text-slate-500">متوسط المراجعة: 4 دقائق</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiStmts">كشوف الحسابات الصادرة</span>
+              <p class="text-2xl font-black text-aqm-navy mt-1" id="kpi-stmts-count">3,190</p>
+              <span class="text-[11px] font-bold text-emerald-600">100% موثقة رقميًا</span>
+            </div>
+          </div>
+
+          <!-- Corridor Performance Breakdown -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-black text-aqm-navy" data-i18n="corridorReportTitle">توزيع نشاط التحويلات الدولية حسب الممرات (Demo Analytics)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-extrabold mb-2">
+                  <span>🇦🇪 UAE ↔ 🇪🇬 Egypt</span>
+                  <span class="text-aqm-navy">42%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-aqm-navy rounded-full" style="width:42%"></div></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-extrabold mb-2">
+                  <span>🇸🇦 KSA ↔ 🇪🇬 Egypt</span>
+                  <span class="text-aqm-navy">35%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-aqm-gold rounded-full" style="width:35%"></div></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-extrabold mb-2">
+                  <span>🇬🇧 UK / 🇺🇸 US ↔ MENA</span>
+                  <span class="text-aqm-navy">23%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-emerald-600 rounded-full" style="width:23%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 2: USERS & RBAC PERMISSIONS -->
+        <div id="aview-users" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base font-black text-aqm-navy" data-i18n="adminUsersTitle">إدارة المستخدمين ونظام الصلاحيات (RBAC)</h3>
+            <input type="text" id="admin-user-search" oninput="renderAdminUsers()" placeholder="بحث بالاسم أو البريد..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="bg-aqm-navy text-white">
+                  <th class="py-3 px-3 text-start">ID</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thUser">المستخدم</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thRole">الدور والصلاحية</th>
+                  <th class="py-3 px-3 text-start">KYC</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thStatus">الحالة</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thAction">التحكم</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 3: KYC REVIEW -->
+        <div id="aview-kyc" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-base font-black text-aqm-navy" data-i18n="adminKycTitle">مراجعة طلبات التحقق من الهوية (KYC Compliance Queue)</h3>
+          <div id="admin-kyc-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- ADMIN TAB 4: LINKED ACCOUNTS & TRANSFERS MONITORING -->
+        <div id="aview-transfers" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-base font-black text-aqm-navy" data-i18n="adminTxTitle">متابعة التحويلات المحلية والحوالات الدولية التجريبية</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="bg-aqm-navy text-white">
+                  <th class="py-3 px-3 text-start">Ref</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thType">المسار</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thCounterparty">المستفيد</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thAmount">القيمة</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thStatus">الحالة</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thAction">إجراء الامتثال</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tx-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 5: STATEMENT REQUESTS MANAGEMENT -->
+        <div id="aview-statements" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-base font-black text-aqm-navy" data-i18n="adminStmtTitle">إدارة طلبات كشوف الحسابات والتوقيعات الإلكترونية</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="bg-aqm-navy text-white">
+                  <th class="py-3 px-3 text-start">Doc ID</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thScope">النطاق</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thPeriod">الفترة</th>
+                  <th class="py-3 px-3 text-start">Hash</th>
+                  <th class="py-3 px-3 text-start" data-i18n="thAction">معاينة</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stmt-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 6: CURRENCY & FX MANAGEMENT -->
+        <div id="aview-currencies" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-black text-aqm-navy" data-i18n="adminFxTitle">إدارة العملات وأسعار الصرف المرجعية</h3>
+              <p class="text-xs text-slate-500" data-i18n="adminFxSub">أي تعديل هنا ينعكس فورًا في حاسبة العملات والتحويلات الدولية للمستخدمين</p>
+            </div>
+          </div>
+          <div id="admin-fx-editor" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- ADMIN TAB 7: SUPPORT TICKETS & IMMUTABLE AUDIT LOG -->
+        <div id="aview-support" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-black text-aqm-navy" data-i18n="adminTicketsTitle">إدارة الشكاوى وتذاكر الدعم</h3>
+            <div id="admin-tickets-list" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-6 bg-aqm-midnight text-white rounded-3xl p-6 border border-aqm-gold/30 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-aqm-gold" data-i18n="adminAuditTitle">سجل العمليات الإدارية (Audit Log)</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-300">IMMUTABLE</span>
+            </div>
+            <div id="admin-audit-log-list" class="space-y-2.5 max-h-96 overflow-y-auto text-xs font-mono"></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: AUTH, SMART STATEMENT PRINT PREVIEW, CORPORATE PAGES          -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. AUTHENTICATION MODAL (SIGN IN / SIGN UP + ROLE SELECTION) -->
+  <div id="auth-modal" class="no-print hidden fixed inset-0 bg-aqm-midnight/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-aqm-gold/30 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-aqm-navy text-aqm-gold font-black text-xs">AQM</span>
+          <h3 id="auth-modal-title" class="text-lg font-black text-aqm-navy" data-i18n="authLoginTitle">تسجيل الدخول إلى منصة القمة</h3>
+        </div>
+        <button onclick="closeModal('auth-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+
+      <!-- Role Selector Tabs -->
+      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
+        <button type="button" id="auth-role-user" onclick="setAuthRole('user')" class="py-2 rounded-lg bg-aqm-navy text-white transition" data-i18n="roleUser">حساب عميل (User)</button>
+        <button type="button" id="auth-role-admin" onclick="setAuthRole('admin')" class="py-2 rounded-lg text-slate-600 transition" data-i18n="roleAdmin">بوابة الإدارة (Admin)</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="auth-name-field" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblFullName">الاسم الكامل</label>
+          <input type="text" id="auth-fullname" placeholder="كريم المنصوري" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmail">البريد الإلكتروني</label>
+          <input type="email" id="auth-email" required value="kareem.demo@alqemma.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono" dir="ltr" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPassword">كلمة المرور</label>
+          <input type="password" id="auth-password" required value="DemoPass@2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono" dir="ltr" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-aqm-navy font-black text-sm shadow hover:opacity-95 transition" id="auth-submit-btn" data-i18n="btnContinue">
+          متابعة الدخول الآمن
+        </button>
+      </form>
+
+      <div class="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
+        <button type="button" onclick="toggleAuthMode()" id="auth-switch-mode-btn" class="font-extrabold text-aqm-navy hover:text-aqm-goldDark">
+          ليس لديك حساب؟ إنشاء حساب رقمي جديد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SMART BANK STATEMENT PRINTABLE MODAL -->
+  <div id="statement-modal" class="hidden fixed inset-0 bg-aqm-midnight/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-aqm-gold/40 overflow-hidden my-auto">
+      <!-- Top Action Bar (Hidden on Print) -->
+      <div class="no-print bg-aqm-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-aqm-gold text-aqm-navy font-black text-xs">PDF / PRINT</span>
+          <span class="text-sm font-extrabold" data-i18n="stmtModalHeader">معاينة كشف الحساب الإلكتروني الذكي</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl gold-gradient text-aqm-navy font-black text-xs shadow hover:opacity-95 transition flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span data-i18n="btnPrintPdf">طباعة / حفظ بصيغة PDF</span>
+          </button>
+          <button onclick="closeModal('statement-modal')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- Printable Official Document Area -->
+      <div id="printable-statement-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6">
+        <!-- Document Header -->
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-aqm-navy pb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-aqm-navy text-aqm-gold flex items-center justify-center font-black text-lg border border-aqm-gold">
+              AQM
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-aqm-navy">AL QEMMA (AQM) • القمة للخدمات المالية الرقمية</h2>
+              <p class="text-xs text-slate-500">Smart Consolidated E-Statement • نموذج كشف حساب إلكتروني (DEMO SANDBOX)</p>
+            </div>
+          </div>
+          <div class="text-xs space-y-1 ltr:text-right rtl:text-left">
+            <p><strong>Document ID:</strong> <span id="doc-view-id" class="font-mono text-aqm-navy">AQM-STMT-2026-8841</span></p>
+            <p><strong>Issue Date:</strong> <span id="doc-view-date" class="font-mono">2026-11-28</span></p>
+            <p><strong>Period:</strong> <span id="doc-view-period" class="font-mono">2026-11-01 → 2026-11-28</span></p>
+          </div>
+        </div>
+
+        <!-- Account Holder & Compliance Notice -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+          <div>
+            <span class="text-slate-500 block">Account Holder / صاحب الحساب:</span>
+            <strong class="text-aqm-navy" id="doc-view-holder">Kareem Al-Mansoori (كريم المنصوري)</strong>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Statement Scope / النطاق:</span>
+            <strong class="text-aqm-navy" id="doc-view-scope">Consolidated Multi-Bank Statement</strong>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Regulatory Status / الحالة:</span>
+            <strong class="text-amber-700">MVP DEMO DOCUMENT (NON-OFFICIAL)</strong>
+          </div>
+        </div>
+
+        <!-- Transactions Table inside Statement -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-aqm-navy text-white">
+                <th class="border border-slate-300 py-2.5 px-3 text-start">Date</th>
+                <th class="border border-slate-300 py-2.5 px-3 text-start">Reference</th>
+                <th class="border border-slate-300 py-2.5 px-3 text-start">Channel / Type</th>
+                <th class="border border-slate-300 py-2.5 px-3 text-start">Counterparty & Details</th>
+                <th class="border border-slate-300 py-2.5 px-3 text-start">Amount</th>
+                <th class="border border-slate-300 py-2.5 px-3 text-start">Status</th>
+              </tr>
+            </thead>
+            <tbody id="doc-view-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Cryptographic QR & Digital Signature Footer -->
+        <div class="pt-5 border-t border-slate-300 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="space-y-1 max-w-lg">
+            <p class="font-black text-aqm-navy">Digital Signature & Cryptographic Verification:</p>
+            <p class="font-mono text-[11px] text-slate-600 break-all" id="doc-view-hash">SHA256-AQM-9F8E7D6C5B4A3210-VERIFIED-SANDBOX</p>
+            <p class="text-[11px] text-amber-800 font-semibold">
+              تنويه: هذا المستند صادر من بيئة العرض التجريبية (MVP Sandbox) لمنصة AL QEMMA لأغراض المعاينة فقط.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <!-- Inline SVG QR Verification Code -->
+            <svg class="w-16 h-16 text-aqm-navy border border-slate-300 p-1 rounded-lg" viewBox="0 0 100 100" fill="currentColor">
+              <rect x="8" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="15" y="15" width="12" height="12"/>
+              <rect x="66" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="73" y="15" width="12" height="12"/>
+              <rect x="8" y="66" width="26" height="26" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="15" y="73" width="12" height="12"/>
+              <rect x="44" y="12" width="12" height="12"/>
+              <rect x="44" y="44" width="14" height="14"/>
+              <rect x="68" y="48" width="20" height="10"/>
+              <rect x="44" y="72" width="12" height="20"/>
+              <rect x="68" y="68" width="22" height="22"/>
+            </svg>
+            <div class="border-2 border-aqm-gold px-3 py-1.5 rounded-xl text-center">
+              <p class="text-[10px] font-bold text-slate-500">E-VERIFIED BY</p>
+              <p class="text-xs font-black text-aqm-navy">AL QEMMA AQM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. LINK BANK ACCOUNT MODAL (OPEN BANKING SIMULATION) -->
+  <div id="link-bank-modal" class="no-print hidden fixed inset-0 bg-aqm-midnight/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-black text-aqm-navy" data-i18n="linkBankModalTitle">ربط حساب بنكي جديد (Open Banking API)</h3>
+        <button onclick="closeModal('link-bank-modal')" class="p-1.5 rounded-lg hover:bg-slate-100">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed" data-i18n="linkBankSecurityNote">
+        يتم الربط عبر تفويض رسمي مشفر (OAuth2 Consent Token). لا تطلب منصة AL QEMMA كلمة مرور الإنترنت البنكي أو أرقام البطاقات.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="selectBankInstitution">اختر المؤسسة المالية</label>
+          <select id="new-bank-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-extrabold">
+            <option value="National Bank of Egypt (NBE)|EGP|240000">البنك الأهلي المصري (NBE) - EGP</option>
+            <option value="Qatar National Bank (QNB)|QAR|85000">بنك قطر الوطني (QNB) - QAR</option>
+            <option value="Barclays UK|GBP|19500">Barclays Bank UK - GBP</option>
+          </select>
+        </div>
+        <button onclick="confirmLinkNewBank()" class="w-full py-3 rounded-xl gold-gradient text-aqm-navy font-black text-xs shadow" data-i18n="btnAuthorizeLink">
+          منح التفويض وربط الحساب التجريبي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CORPORATE & LEGAL PAGES DRAWER MODAL -->
+  <div id="corporate-modal" class="no-print hidden fixed inset-0 bg-aqm-midnight/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-aqm-gold/30 space-y-5 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-aqm-navy text-aqm-gold font-black text-xs">AQM</span>
+          <h3 id="corp-modal-title" class="text-lg font-black text-aqm-navy">About AL QEMMA</h3>
+        </div>
+        <button onclick="closeModal('corporate-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+
+      <!-- Page Switcher Tabs inside Corporate Modal -->
+      <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+        <button onclick="openCorporateModal('about')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-aqm-navy hover:text-white transition">About AL QEMMA</button>
+        <button onclick="openCorporateModal('security')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-aqm-navy hover:text-white transition">Security Center</button>
+        <button onclick="openCorporateModal('privacy')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-aqm-navy hover:text-white transition">Privacy Policy</button>
+        <button onclick="openCorporateModal('terms')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-aqm-navy hover:text-white transition">Terms & Conditions</button>
+        <button onclick="openCorporateModal('help')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-aqm-navy hover:text-white transition">Help Center</button>
+        <button onclick="openCorporateModal('contact')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-aqm-navy hover:text-white transition">Contact Us</button>
+      </div>
+
+      <div id="corp-modal-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT ENGINE (STATE, BILINGUAL I18N, RBAC, SANDBOX)  -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. CENTRALIZED APPLICATION STATE (SANDBOX / MVP DEMO DATA)
+    const appState = {
+      lang: 'ar',
+      currentView: 'public', // 'public' | 'user' | 'admin'
+      authMode: 'login',     // 'login' | 'register'
+      authRole: 'user',      // 'user' | 'admin'
+      currentUser: {
+        name: 'كريم المنصوري / Kareem Al-Mansoori',
+        email: 'kareem.demo@alqemma.com',
+        kycStatus: 'Verified'
+      },
+      // FX Rates relative to 1 USD
+      fxRates: {
+        USD: { nameAr: 'الدولار الأمريكي', nameEn: 'US Dollar', rateToUsd: 1.0000, change: '+0.00%' },
+        EUR: { nameAr: 'اليورو الأوروبي', nameEn: 'Euro', rateToUsd: 0.9208, change: '+0.24%' },
+        GBP: { nameAr: 'الجنيه الإسترليني', nameEn: 'British Pound', rateToUsd: 0.7880, change: '-0.12%' },
+        SAR: { nameAr: 'الريال السعودي', nameEn: 'Saudi Riyal', rateToUsd: 3.7500, change: '+0.01%' },
+        AED: { nameAr: 'الدرهم الإماراتي', nameEn: 'UAE Dirham', rateToUsd: 3.6725, change: '+0.00%' },
+        EGP: { nameAr: 'الجنيه المصري', nameEn: 'Egyptian Pound', rateToUsd: 49.5000, change: '+0.18%' },
+        KWD: { nameAr: 'الدينار الكويتي', nameEn: 'Kuwaiti Dinar', rateToUsd: 0.3075, change: '+0.05%' }
+      },
+      // Linked Demo Accounts
+      linkedAccounts: [
+        { id: 'ACC_CIB', bank: 'CIB Egypt (Demo)', type: 'Current Account', currency: 'EGP', balance: 1850000.00, masked: 'EG38 •••• 4821' },
+        { id: 'ACC_RAJHI', bank: 'Al Rajhi Bank KSA (Demo)', type: 'Checking Account', currency: 'SAR', balance: 195400.00, masked: 'SA44 •••• 9102' },
+        { id: 'ACC_ENBD', bank: 'Emirates NBD UAE (Demo)', type: 'Multi-Currency', currency: 'AED', balance: 218500.00, masked: 'AE07 •••• 3319' },
+        { id: 'ACC_GLOBAL', bank: 'AQM Global Vault (Demo)', type: 'Digital Treasury', currency: 'USD', balance: 24500.00, masked: 'AQM •••• 0001' }
+      ],
+      // Demo Transactions Ledger
+      transactions: [
+        {
+          ref: 'AQM-TX-90412',
+          date: '2026-11-28',
+          type: 'International Transfer',
+          accountId: 'ACC_GLOBAL',
+          counterparty: 'Tariq Al-Otaibi (Emirates NBD - AE)',
+          amount: -2500.00,
+          currency: 'USD',
+          status: 'Delivered'
+        },
+        {
+          ref: 'AQM-TX-90388',
+          date: '2026-11-25',
+          type: 'Local Transfer',
+          accountId: 'ACC_CIB',
+          counterparty: 'سارة عبد الرحمن (Vodafone Cash Wallet)',
+          amount: -14500.00,
+          currency: 'EGP',
+          status: 'Completed'
+        },
+        {
+          ref: 'AQM-TX-90340',
+          date: '2026-11-21',
+          type: 'International Inbound',
+          accountId: 'ACC_RAJHI',
+          counterparty: 'Apex Tech Solutions LLC (Riyadh)',
+          amount: 45000.00,
+          currency: 'SAR',
+          status: 'Settled'
+        },
+        {
+          ref: 'AQM-TX-90295',
+          date: '2026-11-16',
+          type: 'Local Inbound',
+          accountId: 'ACC_CIB',
+          counterparty: 'شركة النيل للاستشارات (NBE Transfer)',
+          amount: 120000.00,
+          currency: 'EGP',
+          status: 'Completed'
+        }
+      ],
+      // Generated Smart Bank Statements Archive
+      statements: [
+        {
+          docId: 'AQM-STMT-2026-8841',
+          scope: 'Consolidated Multi-Bank Statement',
+          period: '2026-11-01 → 2026-11-28',
+          hash: 'SHA256-AQM-9F8E7D6C5B4A3210-VERIFIED'
+        },
+        {
+          docId: 'AQM-STMT-2026-8790',
+          scope: 'CIB Egypt - EGP Account',
+          period: '2026-10-01 → 2026-10-31',
+          hash: 'SHA256-AQM-4C2B1A9E8D7F6012-VERIFIED'
+        }
+      ],
+      // User Notifications
+      notifications: [
+        { id: 1, textAr: 'تم إصدار كشف الحساب الموحد AQM-STMT-2026-8841 بنجاح.', textEn: 'Consolidated statement AQM-STMT-2026-8841 generated.', read: false },
+        { id: 2, textAr: 'تم تسليم الحوالة الدولية AQM-TX-90412 إلى الإمارات.', textEn: 'International transfer AQM-TX-90412 delivered to UAE.', read: false },
+        { id: 3, textAr: 'تحديث أسعار الصرف المرجعية في محرك العملات.', textEn: 'Reference FX rates updated in currency engine.', read: false }
+      ],
+      // Admin Users Directory
+      adminUsers: [
+        { id: 'USR-101', name: 'كريم المنصوري', email: 'kareem.demo@alqemma.com', role: 'User', kyc: 'Verified', active: true },
+        { id: 'USR-102', name: 'ليلى الشافعي', email: 'layla.cfo@enterprise.ae', role: 'User', kyc: 'Pending', active: true },
+        { id: 'USR-103', name: 'عمر الفاروق', email: 'omar.compliance@alqemma.com', role: 'Compliance Officer', kyc: 'Verified', active: true },
+        { id: 'USR-104', name: 'نادر السبيعي', email: 'nader.ksa@trade.sa', role: 'User', kyc: 'Pending', active: true }
+      ],
+      // Support Tickets
+      supportTickets: [
+        { id: 'TCK-401', user: 'ليلى الشافعي', subject: 'استفسار حول ربط حساب بنكي إضافي عبر API', status: 'Open' },
+        { id: 'TCK-398', user: 'نادر السبيعي', subject: 'طلب التحقق من رمز التوقيع الإلكتروني لكشف الحساب', status: 'Resolved' }
+      ],
+      // Admin Audit Logs
+      auditLogs: [
+        '[2026-11-28 21:15:04] SYSTEM: Sandbox MVP environment initialized with zero real credential storage.',
+        '[2026-11-28 21:40:12] COMPLIANCE: Automated AML/KYC screening active on cross-border corridors.'
+      ]
+    };
+
+    // 2. BILINGUAL DICTIONARY (ARABIC & ENGLISH)
+    const i18n = {
+      ar: {
+        mvpBadge: 'بيئة عرض تجريبية (MVP)',
+        mvpNotice: 'بيئة تشغيل تجريبية (MVP) — جميع الأرصدة والحسابات والتحويلات وكشوف الحساب المعروضة هي بيانات محاكاة توضيحية وليست أموالاً حقيقية.',
+        quickUserDemo: 'دخول سريع: لوحة المستخدم',
+        quickAdminDemo: 'دخول سريع: لوحة الإدارة',
+        brandArabicSub: 'القمة للخدمات المالية الرقمية',
+        navServices: 'الخدمات الرئيسية',
+        navFeatures: 'المميزات',
+        navSecurity: 'الأمان والحماية',
+        navRates: 'أسعار العملات',
+        navFaq: 'الأسئلة الشائعة',
+        navAbout: 'عن القمة',
+        btnLogin: 'تسجيل الدخول',
+        btnRegister: 'إنشاء حساب',
+        heroEyebrow: 'منصة التكنولوجيا المالية العالمية الموحدة • OPEN BANKING & CROSS-BORDER',
+        heroSubtitle: 'Manage Your Financial Life in One Place. — أدر حياتك المالية وحساباتك العالمية من مكان واحد.',
+        heroDescription: 'تربطك منصة القمة (AL QEMMA - AQM) بحساباتك البنكية ومحافظك الإلكترونية محليًا وعالميًا عبر واجهة موحدة فائقة الأمان، مع تحويلات فورية، أسعار صرف شفافة، وإصدار كشوف حسابات ذكية موثقة إلكترونيًا.',
+        heroCtaPrimary: 'إنشاء حساب رقمي مجاني',
+        heroCtaDemo: 'استكشاف لوحة المستخدم (Demo)',
+        statCountries: 'دولة وممر تحويل دولي',
+        statSecurity: 'معايير تشفير وحوكمة مصرفية',
+        statStatements: 'كشوف حسابات ذكية موثقة',
+        heroCardBalanceLabel: 'إجمالي الأرصدة الموحدة (بيانات تجريبية)',
+        heroFxTitle: 'حاسبة الصرف الفورية (Demo Rates)',
+        fxYouSend: 'المبلغ المُرسَل',
+        fxRecipientGets: 'المبلغ المُستلَم تقديرياً',
+        servicesTag: 'الركائز الخمس لمنظومة القمة المالية',
+        servicesHeading: 'خدمات مالية رقمية متكاملة بمعايير عالمية',
+        servicesSubheading: 'صُممت منصة AL QEMMA لتمنح الأفراد والشركات تحكمًا مركزيًا في الحسابات البنكية، التحويلات المحلية والدولية، وكشوف الحسابات الموثقة.',
+        srv1Title: 'إدارة الحسابات البنكية الموحدة',
+        srv1Item1: '• ربط الحسابات البنكية عبر تكاملات مصرفية رسمية (API).',
+        srv1Item2: '• عرض الحسابات المرتبطة ومتابعة الأرصدة المتاحة لحظيًا.',
+        srv1Item3: '• استعراض سجل المعاملات المالية الموحد من مكان واحد.',
+        srv2Title: 'التحويلات المحلية والمحافظ الإلكترونية',
+        srv2Item1: '• التحويل الفوري بين الحسابات البنكية المحلية.',
+        srv2Item2: '• التحويل المباشر إلى المحافظ الإلكترونية وعناوين الدفع.',
+        srv2Item3: '• استقبال الأموال ومتابعة حالة التحويل وسجل العمليات.',
+        srv3Title: 'التحويلات الدولية عبر شركاء مرخصين',
+        srv3Item1: '• إرسال واستقبال الحوالات الدولية بعملات متعددة.',
+        srv3Item2: '• عرض سعر الصرف والرسوم بشفافية كاملة قبل التأكيد.',
+        srv3Item3: '• تتبع مسار الحوالة خطوة بخطوة ومعرفة حالتها اللحظية.',
+        srv4Title: 'مركز كشوف الحسابات الذكية',
+        srv4Item1: '• طلب كشف حساب بنكي أو كشف معاملات موحد للحسابات المرتبطة.',
+        srv4Item2: '• تحديد الفترة الزمنية وتحميل المستندات بصيغة PDF للطباعة.',
+        srv4Item3: '• التحقق من المستندات والتوقيعات الإلكترونية وحفظ الأرشيف.',
+        srv5Title: 'أسعار العملات والتحويل الذكي',
+        srv5Desc: 'تابع أسعار الصرف العالمية لحظة بلحظة، واستخدم حاسبة تحويل العملات الدقيقة للعملات الدولية الرئيسية والعربية مع مؤشرات التغير اليومي.',
+        exploreService: 'تجربة الخدمة في المنصة',
+        advTitle: 'لماذا يختار القادة والمؤسسات منصة AL QEMMA؟',
+        advSub: 'بنية تقنية مصممة للتوسع العالمي مع تجربة استخدام فائقة السلاسة.',
+        adv1Title: 'بنية API قابلة للتكامل',
+        adv1Desc: 'جاهزة للربط المباشر مع البنوك ومزودي خدمات الدفع المرخصين وتطبيقات الهواتف الذكية مستقبلاً.',
+        adv2Title: 'توثيق رقمي لكشوف الحساب',
+        adv2Desc: 'كل مستند يصدر برمز تحقق مشفر (QR & Verification Hash) وتوقيع إلكتروني قابل للتحقق الفوري.',
+        adv3Title: 'حوكمة وصلاحيات متقدمة',
+        adv3Desc: 'فصل تام بين صلاحيات المستخدمين ولوحة الإدارة والامتثال مع سجل تدقيق غير قابل للتعديل.',
+        adv4Title: 'واجهة عالمية ثنائية اللغة',
+        adv4Desc: 'دعم كامل للغتين العربية (RTL) والإنجليزية (LTR) بتصميم متجاوب يناسب جميع الشاشات.',
+        secBadge: 'الأمان والحماية المصرفية • ZERO-KNOWLEDGE ARCHITECTURE',
+        secTitle: 'أمانك المالي أولوية قصوى بلا تنازلات',
+        secDesc: 'تلتزم منصة AL QEMMA بعدم تخزين أرقام البطاقات البنكية أو كلمات مرور الإنترنت البنكي مطلقًا. تتم كافة عمليات الربط عبر تفويضات Open Banking رمزية مشفرة (Tokenized OAuth2) مع مصادقة ثنائية (2FA) ومراقبة مستمرة للامتثال (KYC/AML).',
+        secCenterBtn: 'زيارة مركز الأمان والحماية',
+        privacyBtn: 'سياسة الخصوصية وحماية البيانات',
+        fxBoardTitle: 'أسعار العملات الدولية (مؤشرات توضيحية)',
+        fxBoardSub: 'تتحدث هذه الأسعار تلقائيًا مع إعدادات لوحة الإدارة في بيئة العرض التجريبية',
+        openFullFx: 'فتح حاسبة العملات المتقدمة ←',
+        faqTitle: 'الأسئلة الشائعة (FAQ)',
+        faqSub: 'إجابات واضحة حول آلية عمل منصة AL QEMMA وحماية البيانات وطبيعة النسخة التجريبية',
+        footerDesc: 'القمة للخدمات المالية الرقمية — منصة تكنولوجيا مالية موحدة لإدارة الحسابات والتحويلات المحلية والدولية وكشوف الحسابات الإلكترونية.',
+        footerServices: 'الخدمات',
+        footerCompany: 'الشركة والسياسات',
+        footerContact: 'تواصل معنا',
+        btnContactUs: 'إرسال رسالة للدعم',
+        footerDisclaimer: 'تنويه تنظيمي: هذا الإصدار نموذج تشغيل أولي (MVP) لأغراض العرض والتجربة ولا يمثل مؤسسة مصرفية مرخصة لتلقي الودائع الحقيقية.',
+        userPortalTag: 'بوابة العملاء الرقمية',
+        exitHome: 'الرئيسية',
+        uNavOverview: 'ملخص الحسابات والمحفظة',
+        uNavLocal: 'التحويل المحلي والمحافظ',
+        uNavIntl: 'التحويل الدولي (SWIFT/Corridors)',
+        uNavStatements: 'مركز كشوف الحسابات والطباعة',
+        uNavFx: 'أسعار العملات والحاسبة',
+        uNavProfile: 'الملف الشخصي والتحقق (KYC)',
+        switchAdminHint: 'هل تود مراجعة العمليات من منظور الإدارة؟',
+        switchAdminBtn: 'الانتقال إلى لوحة الإدارة (Admin)',
+        uTopbarSub: 'بيانات محاكاة توضيحية لإدارة الحسابات والتحويلات الرقمية',
+        notifCenterTitle: 'مركز الإشعارات',
+        markRead: 'تحديد كمقروء',
+        btnLogout: 'خروج',
+        demoBalanceBadge: 'إجمالي الأرصدة التجريبية الموحدة (USD Equivalent)',
+        consolidatedSub: 'مُجمّع من الحسابات البنكية والمحافظ الإلكترونية المرتبطة عبر Open Banking',
+        btnLinkBank: '+ ربط حساب بنكي',
+        qaLocal: 'تحويل محلي',
+        qaIntl: 'تحويل دولي',
+        qaStmt: 'كشف حساب',
+        qaFx: 'تحويل عملات',
+        cashflowTitle: 'تحليل التدفقات المالية (Demo)',
+        inflowLabel: 'إجمالي التدفقات الواردة',
+        outflowLabel: 'إجمالي التحويلات الصادرة',
+        openBankingStatus: 'حالة الربط المصرفي:',
+        linkedAccountsTitle: 'الحسابات البنكية والمحافظ المرتبطة (Demo Accounts)',
+        noCredentialsStored: 'لا يتم تخزين كلمات مرور الإنترنت البنكي',
+        recentTxTitle: 'آخر المعاملات المالية',
+        viewAllInStmt: 'استخراج كشف حساب شامل ←',
+        localTransferHeading: 'إجراء تحويل محلي فوري',
+        localTransferSub: 'التحويل بين الحسابات البنكية المحلية أو إلى المحافظ الإلكترونية (محاكاة تجريبية)',
+        btnExecuteLocal: 'تنفيذ التحويل التجريبي الفوري',
+        localTrackerTitle: 'متابعة حالة التحويل اللحظي',
+        trackerIdleMsg: 'قم بتنفيذ تحويل تجريبي لمشاهدة دورة حياة المعاملة والتسوية اللحظية هنا.',
+        intlTransferHeading: 'إرسال حوالة دولية عبر شركاء مرخصين',
+        intlTransferSub: 'سعر صرف لحظي، رسوم شفافة، وتتبع كامل لمسار الحوالة الدولية',
+        btnSendIntl: 'تأكيد وإرسال الحوالة الدولية التجريبية',
+        fxBreakdownTitle: 'تفاصيل سعر الصرف والرسوم',
+        netDelivered: 'صافي المبلغ الواصل للمستفيد:',
+        partnerFee: 'رسوم الشريك الدولي المرخص:',
+        totalDebit: 'إجمالي الخصم التجريبي:',
+        corridorTrackerTitle: 'تتبع الحوالات الدولية',
+        stmtCenterHeading: 'مركز كشوف الحسابات البنكية والمستندات الذكية',
+        stmtCenterSub: 'استخرج كشف حساب لحساب محدد أو كشف معاملات موحد لجميع الحسابات المرتبطة مع توقيع إلكتروني ورمز تحقق',
+        btnGenerateStmt: 'إصدار كشف الحساب الذكي',
+        stmtArchiveTitle: 'سجل المستندات وكشوف الحسابات الصادرة',
+        verifyDocTitle: 'التحقق من صحة المستندات والتوقيع الرقمي',
+        verifyDocSub: 'أدخل رقم المستند أو رمز التحقق الإلكتروني للتأكد من موثوقية كشف الحساب الصادر عن AL QEMMA.',
+        btnVerifyHash: 'فحص التوقيع الإلكتروني',
+        stmtModalHeader: 'معاينة كشف الحساب الإلكتروني الذكي',
+        btnPrintPdf: 'طباعة / حفظ بصيغة PDF'
+      },
+      en: {
+        mvpBadge: 'DEMO / MVP SANDBOX',
+        mvpNotice: 'MVP Demonstration Sandbox — All balances, linked accounts, transfers, and statements shown are simulated demo data and not real funds.',
+        quickUserDemo: 'Quick Launch: User Dashboard',
+        quickAdminDemo: 'Quick Launch: Admin Console',
+        brandArabicSub: 'AL QEMMA Digital Financial Services',
+        navServices: 'Core Services',
+        navFeatures: 'Advantages',
+        navSecurity: 'Security',
+        navRates: 'FX Rates',
+        navFaq: 'FAQ',
+        navAbout: 'About AQM',
+        btnLogin: 'Log In',
+        btnRegister: 'Create Account',
+        heroEyebrow: 'UNIFIED GLOBAL FINTECH INFRASTRUCTURE • OPEN BANKING & CROSS-BORDER',
+        heroSubtitle: 'Manage Your Financial Life in One Place.',
+        heroDescription: 'AL QEMMA (AQM) connects your bank accounts and digital wallets locally and globally through one ultra-secure executive interface—featuring instant transfers, transparent FX rates, and cryptographically verified smart bank statements.',
+        heroCtaPrimary: 'Create Free Digital Account',
+        heroCtaDemo: 'Explore User Dashboard (Demo)',
+        statCountries: 'Global Transfer Corridors',
+        statSecurity: 'Enterprise Encryption & Governance',
+        statStatements: 'E-Verified Smart Statements',
+        heroCardBalanceLabel: 'Consolidated Demo Balance (Simulated)',
+        heroFxTitle: 'Instant FX Calculator (Demo Rates)',
+        fxYouSend: 'You Send',
+        fxRecipientGets: 'Estimated Recipient Gets',
+        servicesTag: 'FIVE PILLARS OF AL QEMMA FINTECH',
+        servicesHeading: 'Unified Global Financial Services',
+        servicesSubheading: 'Engineered to give individuals and enterprises centralized control over bank accounts, local & international transfers, and verified e-statements.',
+        srv1Title: 'Unified Bank Account Aggregation',
+        srv1Item1: '• Connect bank accounts via official Open Banking API integrations.',
+        srv1Item2: '• View linked accounts and monitor available balances in real time.',
+        srv1Item3: '• Unified cross-institution transaction ledger in one dashboard.',
+        srv2Title: 'Local Transfers & E-Wallets',
+        srv2Item1: '• Instant bank-to-bank local transfers.',
+        srv2Item2: '• Direct transfers to mobile e-wallets and payment aliases.',
+        srv2Item3: '• Receive funds with real-time transfer status tracking.',
+        srv3Title: 'Cross-Border International Transfers',
+        srv3Item1: '• Send and receive international remittances across multiple currencies.',
+        srv3Item2: '• Upfront FX exchange rate and transparent fee breakdown.',
+        srv3Item3: '• End-to-end corridor tracking and live settlement status.',
+        srv4Title: 'Smart Bank Statements Center',
+        srv4Item1: '• Request single-bank or consolidated multi-bank e-statements.',
+        srv4Item2: '• Custom date range filtering with printable PDF export.',
+        srv4Item3: '• Cryptographic QR & e-signature verification with document archive.',
+        srv5Title: 'Live Currency Exchange Engine',
+        srv5Desc: 'Monitor global exchange rates in real time and convert across major international and regional currencies with 24h market indicators.',
+        exploreService: 'Launch Module in Sandbox',
+        advTitle: 'Why Global Users & Enterprises Choose AL QEMMA',
+        advSub: 'Built on an API-first modular architecture engineered for security, compliance, and scale.',
+        adv1Title: 'API-Ready Open Banking Core',
+        adv1Desc: 'Architected for seamless integration with licensed banks, payment processors, and future iOS/Android mobile apps.',
+        adv2Title: 'Cryptographic E-Statements',
+        adv2Desc: 'Every generated statement carries a unique verification hash, QR code, and digital signature.',
+        adv3Title: 'Granular RBAC & Governance',
+        adv3Desc: 'Strict role-based separation between retail users, compliance officers, and super admins with immutable audit logs.',
+        adv4Title: 'Bilingual RTL/LTR Experience',
+        adv4Desc: 'Native Arabic (RTL) and English (LTR) interface designed for effortless cross-border usability.',
+        secBadge: 'BANK-GRADE SECURITY • ZERO-KNOWLEDGE ARCHITECTURE',
+        secTitle: 'Uncompromising Financial Security & Data Privacy',
+        secDesc: 'AL QEMMA never stores raw bank card numbers or internet banking passwords. All account connections operate via tokenized OAuth2 Open Banking consents, 2FA authentication, and continuous KYC/AML compliance monitoring.',
+        secCenterBtn: 'Visit Security Center',
+        privacyBtn: 'Privacy & Data Protection Policy',
+        fxBoardTitle: 'Global Exchange Rates (Simulated Market Feed)',
+        fxBoardSub: 'Rates synchronize dynamically with the Admin FX Management Console',
+        openFullFx: 'Open Full FX Converter →',
+        faqTitle: 'Frequently Asked Questions (FAQ)',
+        faqSub: 'Clear answers regarding AL QEMMA architecture, data privacy, and MVP sandbox scope',
+        footerDesc: 'AL QEMMA Digital Financial Services — Unified FinTech platform for account aggregation, local & cross-border transfers, and e-statements.',
+        footerServices: 'Services',
+        footerCompany: 'Company & Legal',
+        footerContact: 'Contact Us',
+        btnContactUs: 'Contact Support Desk',
+        footerDisclaimer: 'Regulatory Notice: This MVP release is a demonstration prototype and does not operate as a licensed deposit-taking bank.',
+        userPortalTag: 'Digital Client Portal',
+        exitHome: 'Home',
+        uNavOverview: 'Accounts & Portfolio Overview',
+        uNavLocal: 'Local Transfers & Wallets',
+        uNavIntl: 'International Transfers',
+        uNavStatements: 'Smart Bank Statements',
+        uNavFx: 'Currency Exchange & Rates',
+        uNavProfile: 'Profile & e-KYC Verification',
+        switchAdminHint: 'Want to inspect operations from the governance console?',
+        switchAdminBtn: 'Switch to Admin Console',
+        uTopbarSub: 'Simulated sandbox environment for unified account and transfer management',
+        notifCenterTitle: 'Notification Center',
+        markRead: 'Mark all read',
+        btnLogout: 'Log Out',
+        demoBalanceBadge: 'Total Consolidated Demo Balance (USD Equivalent)',
+        consolidatedSub: 'Aggregated across linked bank accounts and digital wallets via Open Banking',
+        btnLinkBank: '+ Link Bank Account',
+        qaLocal: 'Local Transfer',
+        qaIntl: 'International',
+        qaStmt: 'E-Statement',
+        qaFx: 'FX Exchange',
+        cashflowTitle: 'Cash Flow Analytics (Demo)',
+        inflowLabel: 'Total Inflows',
+        outflowLabel: 'Total Outflows',
+        openBankingStatus: 'Open Banking Sync:',
+        linkedAccountsTitle: 'Linked Bank Accounts & Wallets (Demo Accounts)',
+        noCredentialsStored: 'Zero bank passwords or card numbers stored',
+        recentTxTitle: 'Recent Transactions',
+        viewAllInStmt: 'Generate Full Statement →',
+        localTransferHeading: 'Initiate Instant Local Transfer',
+        localTransferSub: 'Transfer between local bank accounts or mobile e-wallets (Sandbox Simulation)',
+        btnExecuteLocal: 'Execute Simulated Local Transfer',
+        localTrackerTitle: 'Live Transfer Status Tracker',
+        trackerIdleMsg: 'Submit a simulated transfer to inspect real-time clearing and settlement steps here.',
+        intlTransferHeading: 'Send International Remittance via Licensed Partners',
+        intlTransferSub: 'Real-time FX conversion, transparent fees, and end-to-end corridor tracking',
+        btnSendIntl: 'Confirm & Send Simulated International Transfer',
+        fxBreakdownTitle: 'FX Rate & Fee Breakdown',
+        netDelivered: 'Net Amount Delivered to Recipient:',
+        partnerFee: 'Licensed Partner Corridor Fee:',
+        totalDebit: 'Total Simulated Debit:',
+        corridorTrackerTitle: 'Cross-Border Transfer Tracker',
+        stmtCenterHeading: 'Smart Bank Statements & E-Documents Center',
+        stmtCenterSub: 'Generate a single-account or consolidated multi-bank statement with cryptographic verification and PDF print export',
+        btnGenerateStmt: 'Generate Smart Statement',
+        stmtArchiveTitle: 'Issued Statements & E-Documents Archive',
+        verifyDocTitle: 'Document & E-Signature Verification',
+        verifyDocSub: 'Enter a Document ID or verification hash to validate authenticity.',
+        btnVerifyHash: 'Verify Digital Signature',
+        stmtModalHeader: 'Smart Electronic Bank Statement Preview',
+        btnPrintPdf: 'Print / Save as PDF'
+      }
+    };
+
+    const faqData = [
+      {
+        qAr: 'هل الأموال والأرصدة المعروضة في منصة AL QEMMA حقيقية؟',
+        aAr: 'لا. هذا الإصدار هو نموذج تشغيل أولي (MVP Sandbox) مصمم لعرض تجربة الاستخدام المتكاملة والبنية التقنية للمنصة. جميع الأرصدة والحسابات والتحويلات وكشوف الحساب المعروضة هي بيانات محاكاة توضيحية.',
+        qEn: 'Are the balances and transactions shown in AL QEMMA real money?',
+        aEn: 'No. This release is an MVP Demonstration Sandbox engineered to showcase the platform architecture and user experience. All balances, linked accounts, transfers, and statements are simulated demo data.'
+      },
+      {
+        qAr: 'كيف تحمي منصة AL QEMMA بياناتي البنكية عند ربط الحسابات؟',
+        aAr: 'تعتمد المنصة على معمارية Zero-Knowledge حيث لا يتم تخزين أي أرقام بطاقات بنكية أو كلمات مرور للإنترنت البنكي مطلقًا، ويتم الربط عبر تفويضات Open Banking مشفرة (OAuth2 Tokens).',
+        qEn: 'How does AL QEMMA protect my credentials when linking bank accounts?',
+        aEn: 'AL QEMMA enforces a Zero-Knowledge security policy: raw card numbers and internet banking passwords are never stored. Connections use tokenized OAuth2 Open Banking consents.'
+      },
+      {
+        qAr: 'كيف يمكن التحقق من صحة كشوف الحسابات الذكية الصادرة عن المنصة؟',
+        aAr: 'يحتوي كل كشف حساب يصدر من مركز المستندات الذكية على رقم مرجعي فريد ورمز استجابة سريعة (QR) وتوقيع تشفيري (SHA-256 Verification Hash) يمكن فحصه مباشرة داخل المنصة.',
+        qEn: 'How can third parties verify Smart Bank Statements generated by AL QEMMA?',
+        aEn: 'Every generated e-statement includes a unique Document ID, cryptographic QR code, and SHA-256 verification hash that can be validated via our built-in verification lookup.'
+      },
+      {
+        qAr: 'هل تدعم المنصة التحويلات الدولية متعددة العملات؟',
+        aAr: 'نعم، توفر المنصة ممرات تحويل دولية عبر شركاء مرخصين مع عرض سعر الصرف اللحظي والرسوم بشفافية كاملة وتتبع مسار الحوالة حتى التسليم.',
+        qEn: 'Does AL QEMMA support multi-currency international transfers?',
+        aEn: 'Yes, AL QEMMA supports cross-border transfer corridors via licensed partners with real-time FX conversion, upfront fee transparency, and step-by-step settlement tracking.'
+      }
+    ];
+
+    // 3. INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+      updateHeroFx();
+      renderPublicFxGrid();
+      renderFaqAccordion();
+      refreshAllDashboardData();
+    });
+
+    // 4. LANGUAGE SWITCHER (ARABIC RTL <-> ENGLISH LTR)
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'ar' ? 'en' : 'ar';
+      applyLanguage();
+      renderPublicFxGrid();
+      renderFaqAccordion();
+      refreshAllDashboardData();
+    }
+
+    function applyLanguage() {
+      const isAr = appState.lang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const toggleText = isAr ? 'EN' : 'عربي';
+      ['lang-toggle-label', 'user-lang-label', 'admin-lang-label'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = toggleText;
+      });
+
+      const dict = i18n[appState.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+    }
+
+    // 5. PUBLIC FX CALCULATOR & BOARD
+    function getCrossRate(fromCur, toCur) {
+      const fromUsd = appState.fxRates[fromCur]?.rateToUsd || 1;
+      const toUsd = appState.fxRates[toCur]?.rateToUsd || 1;
+      return toUsd / fromUsd;
+    }
+
+    function formatNum(num) {
+      return Number(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateHeroFx() {
+      const amount = parseFloat(document.getElementById('hero-fx-amount').value) || 0;
+      const from = document.getElementById('hero-fx-from').value;
+      const to = document.getElementById('hero-fx-to').value;
+      const rate = getCrossRate(from, to);
+      document.getElementById('hero-fx-rate-badge').textContent = `1 ${from} = ${rate.toFixed(4)} ${to}`;
+      document.getElementById('hero-fx-result').textContent = formatNum(amount * rate);
+    }
+
+    function renderPublicFxGrid() {
+      const grid = document.getElementById('public-fx-grid');
+      if (!grid) return;
+      const codes = ['USD', 'EUR', 'GBP', 'SAR', 'AED', 'EGP'];
+      grid.innerHTML = codes.map(code => {
+        const item = appState.fxRates[code];
+        const isPos = !item.change.startsWith('-');
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-aqm-gold transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-black text-aqm-navy">${code}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isPos ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${item.change}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate">${appState.lang === 'ar' ? item.nameAr : item.nameEn}</p>
+            <p class="text-sm font-mono font-black text-aqm-navy mt-2" dir="ltr">1 USD = ${item.rateToUsd.toFixed(4)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFaqAccordion() {
+      const container = document.getElementById('faq-accordion');
+      if (!container) return;
+      container.innerHTML = faqData.map((item, idx) => `
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" ${idx === 0 ? 'open' : ''}>
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-extrabold text-sm text-aqm-navy">
+            <span>${appState.lang === 'ar' ? item.qAr : item.qEn}</span>
+            <span class="text-aqm-gold font-black text-lg group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            ${appState.lang === 'ar' ? item.aAr : item.aEn}
+          </p>
+        </details>
+      `).join('');
+    }
+
+    // 6. AUTHENTICATION & ROLE-BASED ACCESS CONTROL (USER VS ADMIN)
+    function openAuthModal(mode = 'login') {
+      appState.authMode = mode;
+      updateAuthModalUI();
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function toggleAuthMode() {
+      appState.authMode = appState.authMode === 'login' ? 'register' : 'login';
+      updateAuthModalUI();
+    }
+
+    function setAuthRole(role) {
+      appState.authRole = role;
+      const uBtn = document.getElementById('auth-role-user');
+      const aBtn = document.getElementById('auth-role-admin');
+      if (role === 'user') {
+        uBtn.className = 'py-2 rounded-lg bg-aqm-navy text-white transition';
+        aBtn.className = 'py-2 rounded-lg text-slate-600 transition';
+        document.getElementById('auth-email').value = 'kareem.demo@alqemma.com';
+      } else {
+        aBtn.className = 'py-2 rounded-lg bg-aqm-gold text-aqm-navy transition';
+        uBtn.className = 'py-2 rounded-lg text-slate-600 transition';
+        document.getElementById('auth-email').value = 'admin.governance@alqemma.com';
+      }
+    }
+
+    function updateAuthModalUI() {
+      const isReg = appState.authMode === 'register';
+      document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-modal-title').textContent = isReg
+        ? (appState.lang === 'ar' ? 'إنشاء حساب رقمي جديد في القمة' : 'Create AL QEMMA Digital Account')
+        : (appState.lang === 'ar' ? 'تسجيل الدخول إلى منصة القمة' : 'Sign In to AL QEMMA');
+      document.getElementById('auth-switch-mode-btn').textContent = isReg
+        ? (appState.lang === 'ar' ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'Already have an account? Log In')
+        : (appState.lang === 'ar' ? 'ليس لديك حساب؟ إنشاء حساب رقمي جديد' : 'New to AL QEMMA? Create an Account');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const fullName = document.getElementById('auth-fullname').value.trim();
+      if (appState.authMode === 'register' && fullName) {
+        appState.currentUser.name = fullName;
+      }
+      appState.currentUser.email = email;
+      closeModal('auth-modal');
+
+      logAdminEvent(`AUTH: ${appState.authRole.toUpperCase()} session started for ${email}`);
+      if (appState.authRole === 'admin') {
+        enterAdminDashboard();
+      } else {
+        enterUserDashboard('overview');
+      }
+    }
+
+    function quickDemoLogin(role, targetTab = 'overview') {
+      logAdminEvent(`SANDBOX: Quick demo launch into ${role.toUpperCase()} portal`);
+      if (role === 'admin') {
+        enterAdminDashboard();
+      } else {
+        enterUserDashboard(targetTab);
+      }
+    }
+
+    function enterUserDashboard(tab = 'overview') {
+      document.getElementById('view-public').classList.add('hidden');
+      document.getElementById('view-admin-dashboard').classList.add('hidden');
+      document.getElementById('view-user-dashboard').classList.remove('hidden');
+      refreshAllDashboardData();
+      switchUserTab(tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function enterAdminDashboard() {
+      document.getElementById('view-public').classList.add('hidden');
+      document.getElementById('view-user-dashboard').classList.add('hidden');
+      document.getElementById('view-admin-dashboard').classList.remove('hidden');
+      refreshAllDashboardData();
+      switchAdminTab('analytics');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutToPublic() {
+      document.getElementById('view-user-dashboard').classList.add('hidden');
+      document.getElementById('view-admin-dashboard').classList.add('hidden');
+      document.getElementById('view-public').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 7. USER DASHBOARD NAVIGATION & LOGIC
+    function switchUserTab(tabName) {
+      ['overview', 'local', 'international', 'statements', 'fx', 'profile'].forEach(t => {
+        document.getElementById(`uview-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`utab-${t}`);
+        if (btn) {
+          btn.className = 'user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition';
+        }
+      });
+      document.getElementById(`uview-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`utab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.className = 'user-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-aqm-gold text-aqm-navy font-extrabold transition';
+      }
+      if (tabName === 'international') recalcIntlForm();
+      if (tabName === 'fx') updateDashFx();
+    }
+
+    function refreshAllDashboardData() {
+      // Calculate Total Consolidated USD Balance
+      let totalUsd = 0;
+      appState.linkedAccounts.forEach(acc => {
+        const rateToUsd = appState.fxRates[acc.currency]?.rateToUsd || 1;
+        totalUsd += acc.balance / rateToUsd;
+      });
+      const totalEl = document.getElementById('user-total-consolidated-usd');
+      if (totalEl) totalEl.textContent = `$${formatNum(totalUsd)}`;
+
+      // Render Linked Accounts Cards
+      const accGrid = document.getElementById('user-linked-accounts-grid');
+      if (accGrid) {
+        accGrid.innerHTML = appState.linkedAccounts.map(acc => `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-aqm-gold shadow-sm transition space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-aqm-navy text-aqm-gold text-[10px] font-black">${acc.currency}</span>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">API Linked</span>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-aqm-navy">${acc.bank}</p>
+              <p class="text-[11px] text-slate-400 font-mono mt-0.5" dir="ltr">${acc.masked}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100">
+              <p class="text-lg font-black text-aqm-navy">${formatNum(acc.balance)} <span class="text-xs font-bold text-aqm-goldDark">${acc.currency}</span></p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Populate Source Account Selects
+      const optionsHtml = appState.linkedAccounts.map(acc =>
+        `<option value="${acc.id}">${acc.bank} — (${formatNum(acc.balance)} ${acc.currency})</option>`
+      ).join('');
+      ['local-src-acc', 'intl-src-acc'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) sel.innerHTML = optionsHtml;
+      });
+
+      // Render Recent Transactions
+      const txBody = document.getElementById('user-recent-tx-tbody');
+      if (txBody) {
+        txBody.innerHTML = appState.transactions.map(tx => {
+          const isNeg = tx.amount < 0;
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-3 font-mono font-bold text-aqm-navy">${tx.ref}</td>
+              <td class="py-3 px-3 font-mono text-slate-500">${tx.date}</td>
+              <td class="py-3 px-3 font-bold">${tx.type}</td>
+              <td class="py-3 px-3">${tx.counterparty}</td>
+              <td class="py-3 px-3 font-mono font-black ${isNeg ? 'text-rose-700' : 'text-emerald-700'}" dir="ltr">
+                ${isNeg ? '' : '+'}${formatNum(tx.amount)} ${tx.currency}
+              </td>
+              <td class="py-3 px-3">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${tx.status}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render International Corridor Tracker
+      const intlTracker = document.getElementById('intl-corridor-tracker');
+      if (intlTracker) {
+        const intlTxs = appState.transactions.filter(t => t.type.includes('International'));
+        intlTracker.innerHTML = intlTxs.slice(0, 3).map(tx => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex justify-between font-extrabold text-aqm-navy">
+              <span class="font-mono">${tx.ref}</span>
+              <span class="text-emerald-700">${tx.status}</span>
+            </div>
+            <p class="text-[11px] text-slate-600">${tx.counterparty}</p>
+            <div class="flex items-center gap-1 text-[10px] font-bold text-emerald-700">
+              <span>✓ Initiated</span> → <span>✓ KYC/AML</span> → <span>✓ Partner Clearing</span> → <span>✓ Settled</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Statement Archive
+      const stmtBody = document.getElementById('stmt-archive-tbody');
+      if (stmtBody) {
+        stmtBody.innerHTML = appState.statements.map(st => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono font-bold text-aqm-navy">${st.docId}</td>
+            <td class="py-2.5 px-3 font-semibold">${st.scope}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-500">${st.period}</td>
+            <td class="py-2.5 px-3 font-mono text-[10px] text-slate-500">${st.hash.slice(0, 22)}...</td>
+            <td class="py-2.5 px-3">
+              <button onclick="openStatementPreview('${st.docId}')" class="px-2.5 py-1 rounded-lg bg-aqm-navy text-aqm-gold font-extrabold text-[11px]">
+                PDF / Print
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Render Notifications
+      const notifList = document.getElementById('notifications-list');
+      if (notifList) {
+        notifList.innerHTML = appState.notifications.map(n => `
+          <div class="p-2.5 rounded-xl ${n.read ? 'bg-slate-50 text-slate-500' : 'bg-aqm-gold/10 text-aqm-navy font-bold border border-aqm-gold/30'}">
+            ${appState.lang === 'ar' ? n.textAr : n.textEn}
+          </div>
+        `).join('');
+      }
+
+      // Render Admin Views
+      renderAdminConsole();
+    }
+
+    // Local Transfer Submission (Sandbox)
+    function submitLocalTransfer(e) {
+      e.preventDefault();
+      const srcId = document.getElementById('local-src-acc').value;
+      const srcAcc = appState.linkedAccounts.find(a => a.id === srcId);
+      const amount = parseFloat(document.getElementById('local-amount').value) || 0;
+      const recName = document.getElementById('local-rec-name').value.trim();
+      const recId = document.getElementById('local-rec-id').value.trim();
+      const destType = document.querySelector('input[name="localDestType"]:checked').value;
+
+      if (amount <= 0 || amount > srcAcc.balance) {
+        showToast(appState.lang === 'ar' ? 'المبلغ غير صالح أو يتجاوز الرصيد التجريبي' : 'Invalid amount or exceeds demo balance', 'error');
+        return;
+      }
+
+      srcAcc.balance = Number((srcAcc.balance - amount).toFixed(2));
+      const ref = 'AQM-TX-' + Math.floor(90500 + Math.random() * 9000);
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.transactions.unshift({
+        ref,
+        date: today,
+        type: destType === 'wallet' ? 'Local E-Wallet Transfer' : 'Local Bank Transfer',
+        accountId: srcAcc.id,
+        counterparty: `${recName} (${recId})`,
+        amount: -amount,
+        currency: srcAcc.currency,
+        status: 'Completed'
+      });
+
+      document.getElementById('local-tracker-box').innerHTML = `
+        <div class="space-y-2">
+          <div class="flex justify-between font-extrabold text-aqm-gold">
+            <span>${ref}</span>
+            <span>COMPLETED (DEMO)</span>
+          </div>
+          <p class="text-white">${recName} • ${recId}</p>
+          <p class="font-mono text-emerald-300 font-bold">-${formatNum(amount)} ${srcAcc.currency}</p>
+          <div class="pt-2 border-t border-white/10 text-[11px] text-emerald-300">
+            ✓ API Consent Verified → ✓ Instant Clearing → ✓ Ledger Updated
+          </div>
+        </div>
+      `;
+
+      logAdminEvent(`LOCAL TRANSFER: ${ref} (${formatNum(amount)} ${srcAcc.currency}) to ${recName}`);
+      showToast(appState.lang === 'ar' ? 'تم تنفيذ التحويل المحلي التجريبي بنجاح' : 'Simulated local transfer completed', 'success');
+      document.getElementById('local-amount').value = '';
+      refreshAllDashboardData();
+    }
+
+    // International Transfer Calculation & Submission
+    function recalcIntlForm() {
+      const srcId = document.getElementById('intl-src-acc').value;
+      const srcAcc = appState.linkedAccounts.find(a => a.id === srcId) || appState.linkedAccounts[0];
+      const corridorVal = document.getElementById('intl-corridor').value.split('|');
+      const targetCur = corridorVal[1];
+      const sendAmount = parseFloat(document.getElementById('intl-send-amount').value) || 0;
+
+      const rate = getCrossRate(srcAcc.currency, targetCur);
+      const fee = Number((sendAmount * 0.012).toFixed(2));
+      const netReceive = sendAmount * rate;
+      const totalDebit = sendAmount + fee;
+
+      document.getElementById('intl-rate-display').textContent = `1 ${srcAcc.currency} = ${rate.toFixed(4)} ${targetCur}`;
+      document.getElementById('intl-net-receive').textContent = `${formatNum(netReceive)} ${targetCur}`;
+      document.getElementById('intl-fee-display').textContent = `${formatNum(fee)} ${srcAcc.currency}`;
+      document.getElementById('intl-total-debit').textContent = `${formatNum(totalDebit)} ${srcAcc.currency}`;
+    }
+
+    function submitIntlTransfer(e) {
+      e.preventDefault();
+      const srcId = document.getElementById('intl-src-acc').value;
+      const srcAcc = appState.linkedAccounts.find(a => a.id === srcId);
+      const [countryCode, targetCur] = document.getElementById('intl-corridor').value.split('|');
+      const sendAmount = parseFloat(document.getElementById('intl-send-amount').value) || 0;
+      const recName = document.getElementById('intl-rec-name').value.trim();
+      const fee = Number((sendAmount * 0.012).toFixed(2));
+      const totalDebit = sendAmount + fee;
+
+      if (sendAmount <= 0 || totalDebit > srcAcc.balance) {
+        showToast(appState.lang === 'ar' ? 'الرصيد التجريبي غير كافٍ لتغطية الحوالة والرسوم' : 'Insufficient demo balance for transfer + fee', 'error');
+        return;
+      }
+
+      srcAcc.balance = Number((srcAcc.balance - totalDebit).toFixed(2));
+      const ref = 'AQM-INTL-' + Math.floor(70100 + Math.random() * 9000);
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.transactions.unshift({
+        ref,
+        date: today,
+        type: 'International Transfer',
+        accountId: srcAcc.id,
+        counterparty: `${recName} (${countryCode} - ${targetCur})`,
+        amount: -totalDebit,
+        currency: srcAcc.currency,
+        status: 'Delivered'
+      });
+
+      logAdminEvent(`CROSS-BORDER: ${ref} (${formatNum(totalDebit)} ${srcAcc.currency} -> ${targetCur}) to ${recName}`);
+      showToast(appState.lang === 'ar' ? 'تم إرسال الحوالة الدولية التجريبية بنجاح' : 'Simulated international transfer dispatched', 'success');
+      refreshAllDashboardData();
+    }
+
+    // Smart Bank Statement Generation & Verification
+    function generateSmartStatement() {
+      const scopeVal = document.getElementById('stmt-scope-select').value;
+      const fromDate = document.getElementById('stmt-from-date').value;
+      const toDate = document.getElementById('stmt-to-date').value;
+
+      const scopeLabel = scopeVal === 'ALL'
+        ? 'Consolidated Multi-Bank Statement'
+        : (appState.linkedAccounts.find(a => a.id === scopeVal)?.bank || scopeVal);
+
+      const docId = 'AQM-STMT-2026-' + Math.floor(1000 + Math.random() * 8999);
+      const hash = 'SHA256-AQM-' + Math.random().toString(36).substring(2, 14).toUpperCase() + '-VERIFIED';
+
+      appState.statements.unshift({
+        docId,
+        scope: scopeLabel,
+        period: `${fromDate} → ${toDate}`,
+        hash
+      });
+
+      logAdminEvent(`STATEMENT ISSUED: ${docId} (${scopeLabel})`);
+      refreshAllDashboardData();
+      openStatementPreview(docId);
+    }
+
+    function openStatementPreview(docId) {
+      const doc = appState.statements.find(s => s.docId === docId) || appState.statements[0];
+      document.getElementById('doc-view-id').textContent = doc.docId;
+      document.getElementById('doc-view-date').textContent = new Date().toISOString().split('T')[0];
+      document.getElementById('doc-view-period').textContent = doc.period;
+      document.getElementById('doc-view-holder').textContent = appState.currentUser.name;
+      document.getElementById('doc-view-scope').textContent = doc.scope;
+      document.getElementById('doc-view-hash').textContent = doc.hash;
+
+      const tbody = document.getElementById('doc-view-tbody');
+      tbody.innerHTML = appState.transactions.map(tx => `
+        <tr>
+          <td class="border border-slate-300 py-2 px-3 font-mono">${tx.date}</td>
+          <td class="border border-slate-300 py-2 px-3 font-mono font-bold">${tx.ref}</td>
+          <td class="border border-slate-300 py-2 px-3">${tx.type}</td>
+          <td class="border border-slate-300 py-2 px-3">${tx.counterparty}</td>
+          <td class="border border-slate-300 py-2 px-3 font-mono font-bold" dir="ltr">${formatNum(tx.amount)} ${tx.currency}</td>
+          <td class="border border-slate-300 py-2 px-3 font-bold text-emerald-800">${tx.status}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('statement-modal').classList.remove('hidden');
+    }
+
+    function verifyStatementHash() {
+      const query = document.getElementById('verify-hash-input').value.trim().toUpperCase();
+      const resBox = document.getElementById('verify-hash-result');
+      resBox.classList.remove('hidden');
+
+      const found = appState.statements.find(s => s.docId.toUpperCase() === query || s.hash.toUpperCase().includes(query) && query.length > 5);
+      if (found) {
+        resBox.className = 'p-3 rounded-xl text-xs bg-emerald-500/20 border border-emerald-400/40 text-emerald-200';
+        resBox.innerHTML = `<strong>✓ VALID SIGNATURE</strong><br/>Doc: ${found.docId}<br/>Scope: ${found.scope}`;
+      } else {
+        resBox.className = 'p-3 rounded-xl text-xs bg-rose-500/20 border border-rose-400/40 text-rose-200';
+        resBox.textContent = appState.lang === 'ar' ? 'لم يتم العثور على مستند مطابق لهذا الرمز.' : 'No matching verified document found.';
+      }
+    }
+
+    // Dashboard FX Converter & Table
+    function updateDashFx() {
+      const amt = parseFloat(document.getElementById('dash-fx-amount').value) || 0;
+      const from = document.getElementById('dash-fx-from').value;
+      const to = document.getElementById('dash-fx-to').value;
+      const rate = getCrossRate(from, to);
+      document.getElementById('dash-fx-output').textContent = `${formatNum(amt * rate)} ${to}`;
+
+      const tbody = document.getElementById('dash-fx-table-body');
+      if (tbody) {
+        tbody.innerHTML = Object.entries(appState.fxRates).map(([code, data]) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-aqm-navy">${appState.lang === 'ar' ? data.nameAr : data.nameEn}</td>
+            <td class="py-3 px-4 font-mono font-extrabold">${code}</td>
+            <td class="py-3 px-4 font-mono font-black">${data.rateToUsd.toFixed(4)} ${code}</td>
+            <td class="py-3 px-4 font-bold ${data.change.startsWith('-') ? 'text-rose-600' : 'text-emerald-600'}">${data.change}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // Link New Bank Account (Open Banking Simulation)
+    function openLinkBankModal() {
+      document.getElementById('link-bank-modal').classList.remove('hidden');
+    }
+
+    function confirmLinkNewBank() {
+      const [bankName, currency, balStr] = document.getElementById('new-bank-select').value.split('|');
+      const id = 'ACC_' + Math.floor(100 + Math.random() * 899);
+      appState.linkedAccounts.push({
+        id,
+        bank: `${bankName} (Demo)`,
+        type: 'Open Banking API',
+        currency,
+        balance: parseFloat(balStr),
+        masked: `${currency} •••• ${Math.floor(1000 + Math.random() * 8999)}`
+      });
+      closeModal('link-bank-modal');
+      logAdminEvent(`OPEN BANKING: Linked demo institution ${bankName}`);
+      showToast(appState.lang === 'ar' ? 'تم ربط الحساب البنكي التجريبي بنجاح' : 'Demo bank account linked via Open Banking API', 'success');
+      refreshAllDashboardData();
+    }
+
+    function submitDemoKycUpdate() {
+      appState.adminUsers.unshift({
+        id: 'USR-' + Math.floor(200 + Math.random() * 700),
+        name: appState.currentUser.name,
+        email: appState.currentUser.email,
+        role: 'User',
+        kyc: 'Pending',
+        active: true
+      });
+      logAdminEvent(`KYC SUBMISSION: Re-verification request submitted by ${appState.currentUser.email}`);
+      showToast(appState.lang === 'ar' ? 'تم إرسال طلب KYC إلى لوحة الإدارة للمراجعة' : 'KYC verification request submitted to Admin queue', 'success');
+      refreshAllDashboardData();
+    }
+
+    // 8. ADMIN CONSOLE NAVIGATION & MANAGEMENT ACTIONS
+    function switchAdminTab(tabName) {
+      ['analytics', 'users', 'kyc', 'transfers', 'statements', 'currencies', 'support'].forEach(t => {
+        document.getElementById(`aview-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`atab-${t}`);
+        if (btn) {
+          btn.className = 'admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition';
+        }
+      });
+      document.getElementById(`aview-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`atab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.className = 'admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-aqm-gold text-aqm-navy font-extrabold transition';
+      }
+      renderAdminConsole();
+    }
+
+    function renderAdminConsole() {
+      // KPIs
+      const pendingKycCount = appState.adminUsers.filter(u => u.kyc === 'Pending').length;
+      const kpiKycEl = document.getElementById('kpi-pending-kyc');
+      if (kpiKycEl) kpiKycEl.textContent = pendingKycCount;
+      const kpiStmtEl = document.getElementById('kpi-stmts-count');
+      if (kpiStmtEl) kpiStmtEl.textContent = 3188 + appState.statements.length;
+
+      renderAdminUsers();
+
+      // KYC Queue
+      const kycList = document.getElementById('admin-kyc-list');
+      if (kycList) {
+        const pending = appState.adminUsers.filter(u => u.kyc === 'Pending');
+        kycList.innerHTML = pending.length === 0
+          ? `<p class="text-xs text-slate-500">لا توجد طلبات تحقق معلقة حالياً.</p>`
+          : pending.map(u => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-extrabold text-aqm-navy">${u.name}</p>
+                <p class="text-[11px] font-mono text-slate-500">${u.email}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Passport + Liveness Check Ready</span>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="decideKyc('${u.id}', 'Verified')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Approve</button>
+                <button onclick="decideKyc('${u.id}', 'Rejected')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Reject</button>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      // Admin Transfers Table
+      const adminTxBody = document.getElementById('admin-tx-tbody');
+      if (adminTxBody) {
+        adminTxBody.innerHTML = appState.transactions.map(tx => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono font-bold text-aqm-navy">${tx.ref}</td>
+            <td class="py-2.5 px-3">${tx.type}</td>
+            <td class="py-2.5 px-3">${tx.counterparty}</td>
+            <td class="py-2.5 px-3 font-mono font-bold" dir="ltr">${formatNum(tx.amount)} ${tx.currency}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${tx.status}</span></td>
+            <td class="py-2.5 px-3">
+              <button onclick="flagTransactionAudit('${tx.ref}')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-aqm-navy hover:text-aqm-gold font-bold text-[11px] transition">
+                Compliance Verify
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Admin Statements Table
+      const adminStmtBody = document.getElementById('admin-stmt-tbody');
+      if (adminStmtBody) {
+        adminStmtBody.innerHTML = appState.statements.map(st => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono font-bold">${st.docId}</td>
+            <td class="py-2.5 px-3">${st.scope}</td>
+            <td class="py-2.5 px-3 font-mono">${st.period}</td>
+            <td class="py-2.5 px-3 font-mono text-[10px]">${st.hash}</td>
+            <td class="py-2.5 px-3">
+              <button onclick="openStatementPreview('${st.docId}')" class="px-2.5 py-1 rounded bg-aqm-navy text-aqm-gold text-[11px] font-bold">Inspect</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Admin FX Editor
+      const fxEditor = document.getElementById('admin-fx-editor');
+      if (fxEditor) {
+        fxEditor.innerHTML = Object.entries(appState.fxRates)
+          .filter(([code]) => code !== 'USD')
+          .map(([code, data]) => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between text-xs font-extrabold text-aqm-navy">
+                <span>1 USD → ${code}</span>
+                <span>${appState.lang === 'ar' ? data.nameAr : data.nameEn}</span>
+              </div>
+              <div class="flex gap-2">
+                <input type="number" step="0.0001" id="admin-rate-${code}" value="${data.rateToUsd}" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-mono font-bold" />
+                <button onclick="updateAdminFxRate('${code}')" class="px-3 py-1.5 rounded-lg bg-aqm-navy text-aqm-gold text-xs font-extrabold">Save</button>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      // Support Tickets
+      const ticketsList = document.getElementById('admin-tickets-list');
+      if (ticketsList) {
+        ticketsList.innerHTML = appState.supportTickets.map(t => `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs">
+            <div>
+              <p class="font-extrabold text-aqm-navy">${t.id} • ${t.user}</p>
+              <p class="text-slate-600 mt-0.5">${t.subject}</p>
+            </div>
+            <button onclick="resolveTicket('${t.id}')" class="px-3 py-1 rounded-lg font-bold ${t.status === 'Resolved' ? 'bg-emerald-100 text-emerald-800' : 'bg-aqm-gold text-aqm-navy'}">
+              ${t.status}
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Audit Logs
+      const auditEl = document.getElementById('admin-audit-log-list');
+      if (auditEl) {
+        auditEl.innerHTML = appState.auditLogs.map(line => `
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200">${line}</div>
+        `).join('');
+      }
+    }
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById('admin-users-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('admin-user-search')?.value || '').toLowerCase();
+      const filtered = appState.adminUsers.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-mono font-bold">${u.id}</td>
+          <td class="py-2.5 px-3"><strong>${u.name}</strong><br/><span class="text-[11px] font-mono text-slate-500">${u.email}</span></td>
+          <td class="py-2.5 px-3">
+            <select onchange="changeUserRole('${u.id}', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-[11px] font-bold">
+              <option value="User" ${u.role === 'User' ? 'selected' : ''}>User</option>
+              <option value="Compliance Officer" ${u.role === 'Compliance Officer' ? 'selected' : ''}>Compliance Officer</option>
+              <option value="Super Admin" ${u.role === 'Super Admin' ? 'selected' : ''}>Super Admin</option>
+            </select>
+          </td>
+          <td class="py-2.5 px-3 font-bold">${u.kyc}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${u.active ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${u.active ? 'Active' : 'Suspended'}
+            </span>
+          </td>
+          <td class="py-2.5 px-3">
+            <button onclick="toggleUserActive('${u.id}')" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-aqm-navy hover:text-white text-[11px] font-bold transition">
+              Toggle Status
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function changeUserRole(userId, newRole) {
+      const u = appState.adminUsers.find(x => x.id === userId);
+      if (u) {
+        u.role = newRole;
+        logAdminEvent(`RBAC UPDATE: Changed role of ${u.email} to ${newRole}`);
+        showToast(`Role updated to ${newRole}`, 'success');
+      }
+    }
+
+    function toggleUserActive(userId) {
+      const u = appState.adminUsers.find(x => x.id === userId);
+      if (u) {
+        u.active = !u.active;
+        logAdminEvent(`ACCOUNT STATUS: ${u.email} set to ${u.active ? 'ACTIVE' : 'SUSPENDED'}`);
+        renderAdminUsers();
+      }
+    }
+
+    function decideKyc(userId, decision) {
+      const u = appState.adminUsers.find(x => x.id === userId);
+      if (u) {
+        u.kyc = decision;
+        logAdminEvent(`KYC DECISION: ${u.email} marked as ${decision.toUpperCase()}`);
+        showToast(`KYC ${decision}`, 'success');
+        renderAdminConsole();
+      }
+    }
+
+    function flagTransactionAudit(ref) {
+      logAdminEvent(`COMPLIANCE AUDIT: Verified transaction ${ref} against AML ruleset`);
+      showToast(`Transaction ${ref} verified`, 'success');
+    }
+
+    function updateAdminFxRate(code) {
+      const val = parseFloat(document.getElementById(`admin-rate-${code}`).value);
+      if (val > 0) {
+        appState.fxRates[code].rateToUsd = val;
+        logAdminEvent(`FX RATE UPDATE: 1 USD = ${val} ${code}`);
+        renderPublicFxGrid();
+        updateHeroFx();
+        showToast(`Updated ${code} exchange rate to ${val}`, 'success');
+      }
+    }
+
+    function resolveTicket(id) {
+      const t = appState.supportTickets.find(x => x.id === id);
+      if (t) {
+        t.status = 'Resolved';
+        logAdminEvent(`SUPPORT: Ticket ${id} marked Resolved`);
+        renderAdminConsole();
+      }
+    }
+
+    function logAdminEvent(msg) {
+      const ts = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      appState.auditLogs.unshift(`[${ts}] ${msg}`);
+    }
+
+    // 9. CORPORATE PAGES MODAL (ABOUT, CONTACT, HELP, PRIVACY, TERMS, SECURITY)
+    function openCorporateModal(pageKey) {
+      const pages = {
+        about: {
+          title: 'About AL QEMMA (AQM) — القمة للخدمات المالية الرقمية',
+          body: `
+            <p><strong>AL QEMMA (AQM)</strong> هي منصة تكنولوجيا مالية رقمية عالمية (FinTech) تهدف إلى توحيد التجربة المصرفية للأفراد والشركات تحت شعار <em>"Your Money. Your World."</em></p>
+            <p><strong>الرؤية:</strong> أن تصبح AL QEMMA المنصة المالية الرقمية الرائدة التي تربط المستخدمين بحساباتهم البنكية وخدماتهم المالية محليًا وعالميًا عبر واجهة واحدة سهلة وآمنة وقابلة للتكامل مع البنوك ومزودي خدمات الدفع المرخصين.</p>
+          `
+        },
+        security: {
+          title: 'Security Center — مركز الأمان والحماية',
+          body: `
+            <p>تعتمد منصة AL QEMMA أعلى معايير الأمان والحوكمة المصرفية:</p>
+            <ul class="list-disc ps-5 space-y-1.5">
+              <li><strong>Zero Credential Storage:</strong> عدم تخزين أرقام البطاقات البنكية أو كلمات مرور الإنترنت البنكي نهائيًا.</li>
+              <li><strong>Tokenized Open Banking APIs:</strong> استخدام رموز تفويض مشفرة وقابلة للإلغاء في أي لحظة.</li>
+              <li><strong>Cryptographic E-Statements:</strong> حماية كشوف الحسابات بتوقيع رقمي SHA-256 ورمز تحقق QR.</li>
+            </ul>
+          `
+        },
+        privacy: {
+          title: 'Privacy Policy — سياسة الخصوصية وحماية البيانات',
+          body: `
+            <p>نلتزم بحماية خصوصية بيانات المستخدمين وفق أطر حوكمة البيانات المالية العالمية. تُستخدم البيانات في بيئة التشغيل التجريبية (MVP) حصريًا لأغراض العرض وتجربة الخصائص ولا يتم مشاركتها مع أي أطراف خارجية.</p>
+          `
+        },
+        terms: {
+          title: 'Terms & Conditions — الشروط والأحكام',
+          body: `
+            <p>باستخدامك لمنصة AL QEMMA (إصدار MVP التجريبي)، فإنك تقر بأن كافة الأرصدة والحسابات والتحويلات وكشوف الحسابات هي بيانات محاكاة توضيحية، ولا يترتب عليها أي التزامات مالية حقيقية دون استكمال التراخيص والتفويضات الرسمية.</p>
+          `
+        },
+        help: {
+          title: 'Help Center — مركز المساعدة',
+          body: `
+            <p>مرحبًا بك في مركز مساعدة AL QEMMA. يمكنك تجربة كافة الوحدات مباشرة من خلال أزرار <strong>الدخول السريع</strong> في أعلى الصفحة لاستعراض لوحة تحكم المستخدم ولوحة الإدارة.</p>
+          `
+        },
+        contact: {
+          title: 'Contact Us — تواصل مع فريق القمة',
+          body: `
+            <form onsubmit="submitContactForm(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">الاسم الكامل / Full Name</label>
+                <input type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="أدخل اسمك" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">البريد الإلكتروني / Email</label>
+                <input type="email" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="name@company.com" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">الرسالة / Message</label>
+                <textarea required rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl gold-gradient text-aqm-navy font-black text-xs">إرسال الرسالة</button>
+            </form>
+          `
+        }
+      };
+
+      const selected = pages[pageKey] || pages.about;
+      document.getElementById('corp-modal-title').textContent = selected.title;
+      document.getElementById('corp-modal-body').innerHTML = selected.body;
+      document.getElementById('corporate-modal').classList.remove('hidden');
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      closeModal('corporate-modal');
+      showToast(appState.lang === 'ar' ? 'تم استلام رسالتك بنجاح وسيتواصل معك فريق الدعم' : 'Message received by AL QEMMA support desk', 'success');
+    }
+
+    // 10. UI HELPERS (MODALS, NOTIFICATIONS, TOASTS)
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleNotificationsDropdown() {
+      document.getElementById('notifications-dropdown').classList.toggle('hidden');
+    }
+
+    function markAllNotificationsRead() {
+      appState.notifications.forEach(n => n.read = true);
+      document.getElementById('notif-badge').textContent = '0';
+      refreshAllDashboardData();
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'error'
+        ? 'bg-rose-700 border-rose-400 text-white'
+        : 'bg-aqm-navy border-aqm-gold text-white';
+      el.className = `${style} border px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold pointer-events-auto transition-all`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
