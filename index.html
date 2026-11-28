@@ -1205,6 +1205,37 @@
               إرسال طلب تحديث التحقق من الهوية (Demo KYC)
             </button>
           </div>
+
+          <!-- User Support & Direct Formspree Ticket Submission -->
+          <div class="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-black text-aqm-navy" data-i18n="userSupportTitle">مركز دعم العملاء وفتح تذكرة مباشرة</h3>
+                <p class="text-xs text-slate-500" data-i18n="userSupportSub">أرسل استفسارك أو طلب الدعم الفني مباشرة إلى فريق القمة ولوحة المتابعة</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-aqm-gold/15 text-aqm-goldDark text-[11px] font-extrabold">Formspree Live Connected</span>
+            </div>
+            <form id="user-support-form" onsubmit="submitUserSupportTicket(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblTicketTopic">موضوع التذكرة</label>
+                <select id="user-ticket-topic" name="ticket_topic" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-aqm-navy">
+                  <option value="Open Banking Account Linking">ربط الحسابات البنكية (Open Banking)</option>
+                  <option value="International Remittance Inquiry">استفسار حول الحوالات الدولية</option>
+                  <option value="Smart Bank Statement Verification">التحقق من كشوف الحسابات الذكية</option>
+                  <option value="KYC & Account Limits">التحقق من الهوية وسقف الحساب</option>
+                </select>
+              </div>
+              <div class="md:col-span-6">
+                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblTicketDetails">تفاصيل الرسالة</label>
+                <input type="text" id="user-ticket-message" name="message" required placeholder="اكتب تفاصيل استفسارك هنا..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold" />
+              </div>
+              <div class="md:col-span-2">
+                <button type="submit" id="user-ticket-submit-btn" class="w-full py-2.5 px-4 rounded-xl gold-gradient text-aqm-navy font-black text-xs shadow hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                  <span data-i18n="btnSendTicket">إرسال التذكرة</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
 
       </main>
@@ -1212,237 +1243,195 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: ADMIN DASHBOARD (لوحة الإدارة والحوكمة)                        -->
+  <!-- VIEW 3: ADMIN GOVERNANCE & OPERATIONS CONSOLE (لوحة الإدارة)          -->
   <!-- ===================================================================== -->
   <div id="view-admin-dashboard" class="hidden flex-1 flex flex-col lg:flex-row min-h-screen bg-slate-100">
-
     <!-- Admin Sidebar -->
     <aside class="no-print lg:w-72 bg-aqm-midnight text-white flex flex-col justify-between border-e border-aqm-gold/30 shrink-0">
       <div>
-        <div class="p-5 border-b border-aqm-gold/20 flex items-center justify-between">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl gold-gradient text-aqm-navy flex items-center justify-center font-black text-sm">
               AQM
             </div>
             <div>
-              <p class="font-black text-sm tracking-wide text-aqm-gold">ADMIN CONSOLE</p>
-              <p class="text-[10px] text-slate-300" data-i18n="adminPortalSub">لوحة التحكم والحوكمة المركزية</p>
+              <p class="font-black text-sm tracking-wide">ADMIN CONSOLE</p>
+              <p class="text-[10px] text-aqm-gold">حوكمة والامتثال وإدارة المنصة</p>
             </div>
           </div>
-          <button onclick="logoutToPublic()" class="text-[11px] text-slate-400 hover:text-aqm-gold underline" data-i18n="exitHome">الرئيسية</button>
+          <button onclick="logoutToPublic()" class="text-[11px] text-slate-300 hover:text-aqm-gold underline">الرئيسية</button>
         </div>
 
         <nav class="p-4 space-y-1.5 text-xs font-bold">
           <button onclick="switchAdminTab('analytics')" id="atab-analytics" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-aqm-gold text-aqm-navy font-extrabold transition">
             <span>📈</span>
-            <span data-i18n="aNavAnalytics">التقارير والإحصائيات التنفيذية</span>
+            <span>التقارير والإحصائيات وسجل التدقيق</span>
           </button>
           <button onclick="switchAdminTab('users')" id="atab-users" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
             <span>👥</span>
-            <span data-i18n="aNavUsers">إدارة المستخدمين والصلاحيات (RBAC)</span>
+            <span>إدارة المستخدمين والصلاحيات (RBAC)</span>
           </button>
           <button onclick="switchAdminTab('kyc')" id="atab-kyc" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
             <span>🪪</span>
-            <span data-i18n="aNavKyc">مراجعة طلبات التحقق من الهوية</span>
+            <span>مراجعة طلبات التحقق من الهوية (KYC)</span>
           </button>
           <button onclick="switchAdminTab('transfers')" id="atab-transfers" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
             <span>🌐</span>
-            <span data-i18n="aNavTransfers">متابعة التحويلات والحسابات المرتبطة</span>
+            <span>متابعة التحويلات المحلية والدولية</span>
           </button>
           <button onclick="switchAdminTab('statements')" id="atab-statements" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
             <span>📑</span>
-            <span data-i18n="aNavStatements">إدارة طلبات كشوف الحسابات</span>
+            <span>إدارة طلبات كشوف الحسابات</span>
           </button>
           <button onclick="switchAdminTab('currencies')" id="atab-currencies" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
             <span>💱</span>
-            <span data-i18n="aNavCurrencies">إدارة العملات وأسعار الصرف</span>
+            <span>إدارة أسعار العملات (FX Feed)</span>
           </button>
           <button onclick="switchAdminTab('support')" id="atab-support" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:bg-white/10 transition">
-            <span>🛡️</span>
-            <span data-i18n="aNavSupport">الشكاوى والدعم وسجل العمليات</span>
+            <span>🎧</span>
+            <span>إدارة الشكاوى والدعم الفني</span>
           </button>
         </nav>
       </div>
 
-      <div class="p-4 m-4 rounded-2xl bg-aqm-navy border border-aqm-gold/30 space-y-2">
-        <p class="text-[11px] text-slate-300" data-i18n="switchUserHint">معاينة تجربة العميل المباشرة:</p>
-        <button onclick="quickDemoLogin('user')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-aqm-gold text-white hover:text-aqm-navy text-xs font-extrabold transition" data-i18n="switchUserBtn">
-          الانتقال إلى لوحة المستخدم
+      <div class="p-4 m-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+        <button onclick="quickDemoLogin('user')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-aqm-gold hover:text-aqm-navy text-white text-xs font-extrabold transition">
+          العودة إلى لوحة المستخدم
         </button>
       </div>
     </aside>
 
-    <!-- Admin Main Content -->
+    <!-- Admin Main Workspace -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+      <header class="no-print bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
         <div>
           <div class="flex items-center gap-2">
-            <h1 id="admin-topbar-title" class="text-base sm:text-lg font-black text-aqm-navy" data-i18n="aNavAnalytics">التقارير والإحصائيات التنفيذية</h1>
-            <span class="px-2 py-0.5 rounded bg-aqm-navy text-aqm-gold text-[10px] font-extrabold">SUPER ADMIN SANDBOX</span>
+            <h1 class="text-base sm:text-lg font-black text-aqm-navy">لوحة الإدارة والحوكمة (AL QEMMA Admin)</h1>
+            <span class="px-2 py-0.5 rounded bg-aqm-navy text-aqm-gold text-[10px] font-extrabold">RBAC PROTECTED</span>
           </div>
-          <p class="text-xs text-slate-500" data-i18n="aTopbarSub">مراقبة المنصة، الامتثال، الصلاحيات، وسجل التدقيق المركزي</p>
+          <p class="text-xs text-slate-500">مراقبة العمليات التجريبية، مراجعة KYC، وإدارة أسعار الصرف وسجل التدقيق</p>
         </div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-aqm-navy text-xs font-extrabold">
             <span id="admin-lang-label">EN</span>
           </button>
-          <button onclick="logoutToPublic()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold" data-i18n="btnLogout">
+          <button onclick="logoutToPublic()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">
             خروج
           </button>
         </div>
       </header>
 
       <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
-
-        <!-- ADMIN TAB 1: EXECUTIVE ANALYTICS & REPORTS -->
+        <!-- A1: Analytics & Audit Log -->
         <div id="aview-analytics" class="space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs font-bold text-slate-500" data-i18n="kpiUsers">إجمالي المستخدمين المسجلين</span>
-              <p class="text-2xl font-black text-aqm-navy mt-1" id="kpi-users-count">12,480</p>
-              <span class="text-[11px] font-bold text-emerald-600">+14.2% هذا الشهر (Demo)</span>
+              <p class="text-xs text-slate-500 font-bold">إجمالي المستخدمين (Demo)</p>
+              <p class="text-2xl font-black text-aqm-navy mt-1">1,428</p>
+              <span class="text-[11px] text-emerald-600 font-bold">+14.2% هذا الشهر</span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs font-bold text-slate-500" data-i18n="kpiVolume">حجم التحويلات التجريبية</span>
-              <p class="text-2xl font-black text-aqm-navy mt-1" id="kpi-tx-volume">$4,820,500</p>
-              <span class="text-[11px] font-bold text-aqm-goldDark">Local & Cross-Border</span>
+              <p class="text-xs text-slate-500 font-bold">الحسابات البنكية المرتبطة</p>
+              <p class="text-2xl font-black text-aqm-navy mt-1">3,912</p>
+              <span class="text-[11px] text-aqm-goldDark font-bold">Open Banking OAuth2</span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs font-bold text-slate-500" data-i18n="kpiKyc">طلبات KYC قيد المراجعة</span>
-              <p class="text-2xl font-black text-amber-600 mt-1" id="kpi-pending-kyc">2</p>
-              <span class="text-[11px] font-bold text-slate-500">متوسط المراجعة: 4 دقائق</span>
+              <p class="text-xs text-slate-500 font-bold">طلبات KYC قيد المراجعة</p>
+              <p id="kpi-pending-kyc" class="text-2xl font-black text-amber-600 mt-1">2</p>
+              <span class="text-[11px] text-slate-500 font-bold">تتطلب اعتماد الامتثال</span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs font-bold text-slate-500" data-i18n="kpiStmts">كشوف الحسابات الصادرة</span>
-              <p class="text-2xl font-black text-aqm-navy mt-1" id="kpi-stmts-count">3,190</p>
-              <span class="text-[11px] font-bold text-emerald-600">100% موثقة رقميًا</span>
+              <p class="text-xs text-slate-500 font-bold">كشوف الحسابات الصادرة</p>
+              <p id="kpi-stmts-count" class="text-2xl font-black text-aqm-navy mt-1">3,190</p>
+              <span class="text-[11px] text-emerald-600 font-bold">موقعة إلكترونياً SHA-256</span>
             </div>
           </div>
 
-          <!-- Corridor Performance Breakdown -->
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <h3 class="text-base font-black text-aqm-navy" data-i18n="corridorReportTitle">توزيع نشاط التحويلات الدولية حسب الممرات (Demo Analytics)</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="flex justify-between font-extrabold mb-2">
-                  <span>🇦🇪 UAE ↔ 🇪🇬 Egypt</span>
-                  <span class="text-aqm-navy">42%</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-aqm-navy rounded-full" style="width:42%"></div></div>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="flex justify-between font-extrabold mb-2">
-                  <span>🇸🇦 KSA ↔ 🇪🇬 Egypt</span>
-                  <span class="text-aqm-navy">35%</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-aqm-gold rounded-full" style="width:35%"></div></div>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="flex justify-between font-extrabold mb-2">
-                  <span>🇬🇧 UK / 🇺🇸 US ↔ MENA</span>
-                  <span class="text-aqm-navy">23%</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-emerald-600 rounded-full" style="width:23%"></div></div>
-              </div>
-            </div>
+          <div class="bg-aqm-midnight text-white rounded-3xl p-6 border border-aqm-gold/30 shadow-xl space-y-3">
+            <h3 class="text-sm font-black text-aqm-gold">سجل العمليات الإدارية والتدقيق الأمني (Immutable Audit Log)</h3>
+            <div id="admin-audit-log-list" class="space-y-2 max-h-72 overflow-y-auto font-mono text-xs"></div>
           </div>
         </div>
 
-        <!-- ADMIN TAB 2: USERS & RBAC PERMISSIONS -->
+        <!-- A2: Users & RBAC -->
         <div id="aview-users" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-base font-black text-aqm-navy" data-i18n="adminUsersTitle">إدارة المستخدمين ونظام الصلاحيات (RBAC)</h3>
-            <input type="text" id="admin-user-search" oninput="renderAdminUsers()" placeholder="بحث بالاسم أو البريد..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs" />
+            <h3 class="text-base font-black text-aqm-navy">إدارة المستخدمين والصلاحيات (RBAC)</h3>
+            <input type="text" id="admin-user-search" oninput="renderAdminUsers()" placeholder="بحث بالاسم أو البريد..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs w-64" />
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
               <thead>
-                <tr class="bg-aqm-navy text-white">
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                   <th class="py-3 px-3 text-start">ID</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thUser">المستخدم</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thRole">الدور والصلاحية</th>
-                  <th class="py-3 px-3 text-start">KYC</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thStatus">الحالة</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thAction">التحكم</th>
+                  <th class="py-3 px-3 text-start">المستخدم</th>
+                  <th class="py-3 px-3 text-start">الصلاحية (Role)</th>
+                  <th class="py-3 px-3 text-start">حالة KYC</th>
+                  <th class="py-3 px-3 text-start">الحالة</th>
+                  <th class="py-3 px-3 text-start">إجراء</th>
                 </tr>
               </thead>
-              <tbody id="admin-users-tbody" class="divide-y divide-slate-200"></tbody>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- ADMIN TAB 3: KYC REVIEW -->
+        <!-- A3: KYC Review Queue -->
         <div id="aview-kyc" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h3 class="text-base font-black text-aqm-navy" data-i18n="adminKycTitle">مراجعة طلبات التحقق من الهوية (KYC Compliance Queue)</h3>
-          <div id="admin-kyc-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <h3 class="text-base font-black text-aqm-navy">مراجعة طلبات التحقق من الهوية الرقمية (KYC Queue)</h3>
+          <div id="admin-kyc-list" class="space-y-3"></div>
         </div>
 
-        <!-- ADMIN TAB 4: LINKED ACCOUNTS & TRANSFERS MONITORING -->
+        <!-- A4: Transfers Monitoring -->
         <div id="aview-transfers" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h3 class="text-base font-black text-aqm-navy" data-i18n="adminTxTitle">متابعة التحويلات المحلية والحوالات الدولية التجريبية</h3>
+          <h3 class="text-base font-black text-aqm-navy">متابعة التحويلات المحلية والحوالات الدولية التجريبية</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
               <thead>
-                <tr class="bg-aqm-navy text-white">
-                  <th class="py-3 px-3 text-start">Ref</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thType">المسار</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thCounterparty">المستفيد</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thAmount">القيمة</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thStatus">الحالة</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thAction">إجراء الامتثال</th>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-3 text-start">المرجع</th>
+                  <th class="py-3 px-3 text-start">النوع</th>
+                  <th class="py-3 px-3 text-start">المستفيد</th>
+                  <th class="py-3 px-3 text-start">المبلغ</th>
+                  <th class="py-3 px-3 text-start">الحالة</th>
+                  <th class="py-3 px-3 text-start">الامتثال</th>
                 </tr>
               </thead>
-              <tbody id="admin-tx-tbody" class="divide-y divide-slate-200"></tbody>
+              <tbody id="admin-tx-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- ADMIN TAB 5: STATEMENT REQUESTS MANAGEMENT -->
+        <!-- A5: Smart Statements Governance -->
         <div id="aview-statements" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h3 class="text-base font-black text-aqm-navy" data-i18n="adminStmtTitle">إدارة طلبات كشوف الحسابات والتوقيعات الإلكترونية</h3>
+          <h3 class="text-base font-black text-aqm-navy">إدارة طلبات كشوف الحسابات الإلكترونية</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
               <thead>
-                <tr class="bg-aqm-navy text-white">
-                  <th class="py-3 px-3 text-start">Doc ID</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thScope">النطاق</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thPeriod">الفترة</th>
-                  <th class="py-3 px-3 text-start">Hash</th>
-                  <th class="py-3 px-3 text-start" data-i18n="thAction">معاينة</th>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-3 text-start">Document ID</th>
+                  <th class="py-3 px-3 text-start">النطاق</th>
+                  <th class="py-3 px-3 text-start">الفترة</th>
+                  <th class="py-3 px-3 text-start">التوقيع التشفيري</th>
+                  <th class="py-3 px-3 text-start">معاينة</th>
                 </tr>
               </thead>
-              <tbody id="admin-stmt-tbody" class="divide-y divide-slate-200"></tbody>
+              <tbody id="admin-stmt-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- ADMIN TAB 6: CURRENCY & FX MANAGEMENT -->
+        <!-- A6: FX Currency Management -->
         <div id="aview-currencies" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base font-black text-aqm-navy" data-i18n="adminFxTitle">إدارة العملات وأسعار الصرف المرجعية</h3>
-              <p class="text-xs text-slate-500" data-i18n="adminFxSub">أي تعديل هنا ينعكس فورًا في حاسبة العملات والتحويلات الدولية للمستخدمين</p>
-            </div>
-          </div>
+          <h3 class="text-base font-black text-aqm-navy">إدارة العملات وأسعار الصرف المرجعية (مقابل 1 USD)</h3>
           <div id="admin-fx-editor" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- ADMIN TAB 7: SUPPORT TICKETS & IMMUTABLE AUDIT LOG -->
-        <div id="aview-support" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <h3 class="text-base font-black text-aqm-navy" data-i18n="adminTicketsTitle">إدارة الشكاوى وتذاكر الدعم</h3>
-            <div id="admin-tickets-list" class="space-y-3"></div>
-          </div>
-
-          <div class="lg:col-span-6 bg-aqm-midnight text-white rounded-3xl p-6 border border-aqm-gold/30 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-black text-aqm-gold" data-i18n="adminAuditTitle">سجل العمليات الإدارية (Audit Log)</h3>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-300">IMMUTABLE</span>
-            </div>
-            <div id="admin-audit-log-list" class="space-y-2.5 max-h-96 overflow-y-auto text-xs font-mono"></div>
-          </div>
+        <!-- A7: Support & Complaints -->
+        <div id="aview-support" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-base font-black text-aqm-navy">إدارة الشكاوى وتذاكر الدعم الفني</h3>
+          <div id="admin-tickets-list" class="space-y-3"></div>
         </div>
-
       </main>
     </div>
   </div>
@@ -1469,21 +1458,42 @@
       </div>
 
       <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
-        <div id="auth-name-field" class="hidden">
-          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblFullName">الاسم الكامل</label>
-          <input type="text" id="auth-fullname" placeholder="كريم المنصوري" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold" />
+        <div id="auth-name-field" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblFullName">الاسم الكامل</label>
+            <input type="text" id="auth-fullname" name="full_name" placeholder="كريم المنصوري" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblAccountTier">نوع الحساب</label>
+              <select id="auth-account-type" name="account_type" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-aqm-navy">
+                <option value="Personal Global Account">حساب أفراد (Personal)</option>
+                <option value="Corporate & SME Treasury">حساب شركات (Corporate)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPreferredCurrency">العملة الأساسية</label>
+              <select id="auth-preferred-currency" name="preferred_currency" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-aqm-navy">
+                <option value="USD">USD ($)</option>
+                <option value="EGP">EGP (ج.م)</option>
+                <option value="SAR">SAR (ر.س)</option>
+                <option value="AED">AED (د.إ)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmail">البريد الإلكتروني</label>
-          <input type="email" id="auth-email" required value="kareem.demo@alqemma.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono" dir="ltr" />
+          <input type="email" id="auth-email" name="email" required value="kareem.demo@alqemma.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono" dir="ltr" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPassword">كلمة المرور</label>
           <input type="password" id="auth-password" required value="DemoPass@2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono" dir="ltr" />
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-aqm-navy font-black text-sm shadow hover:opacity-95 transition" id="auth-submit-btn" data-i18n="btnContinue">
-          متابعة الدخول الآمن
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-aqm-navy font-black text-sm shadow hover:opacity-95 transition flex items-center justify-center gap-2" id="auth-submit-btn">
+          <span data-i18n="btnContinue">متابعة الدخول الآمن</span>
         </button>
       </form>
 
@@ -1655,6 +1665,25 @@
   <!-- APPLICATION JAVASCRIPT ENGINE (STATE, BILINGUAL I18N, RBAC, SANDBOX)  -->
   <!-- ===================================================================== -->
   <script>
+    // Formspree Live Endpoint Configuration
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjraqjw';
+
+    async function postToFormspree(payload) {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || 'Formspree submission failed');
+      }
+      return response.json();
+    }
+
     // 1. CENTRALIZED APPLICATION STATE (SANDBOX / MVP DEMO DATA)
     const appState = {
       lang: 'ar',
@@ -1892,7 +1921,14 @@
         verifyDocSub: 'أدخل رقم المستند أو رمز التحقق الإلكتروني للتأكد من موثوقية كشف الحساب الصادر عن AL QEMMA.',
         btnVerifyHash: 'فحص التوقيع الإلكتروني',
         stmtModalHeader: 'معاينة كشف الحساب الإلكتروني الذكي',
-        btnPrintPdf: 'طباعة / حفظ بصيغة PDF'
+        btnPrintPdf: 'طباعة / حفظ بصيغة PDF',
+        userSupportTitle: 'مركز دعم العملاء وفتح تذكرة مباشرة',
+        userSupportSub: 'أرسل استفسارك أو طلب الدعم الفني مباشرة إلى فريق القمة ولوحة المتابعة',
+        lblTicketTopic: 'موضوع التذكرة',
+        lblTicketDetails: 'تفاصيل الرسالة',
+        btnSendTicket: 'إرسال التذكرة',
+        lblAccountTier: 'نوع الحساب',
+        lblPreferredCurrency: 'العملة الأساسية'
       },
       en: {
         mvpBadge: 'DEMO / MVP SANDBOX',
@@ -2018,7 +2054,14 @@
         verifyDocSub: 'Enter a Document ID or verification hash to validate authenticity.',
         btnVerifyHash: 'Verify Digital Signature',
         stmtModalHeader: 'Smart Electronic Bank Statement Preview',
-        btnPrintPdf: 'Print / Save as PDF'
+        btnPrintPdf: 'Print / Save as PDF',
+        userSupportTitle: 'Customer Support & Direct Ticket Desk',
+        userSupportSub: 'Submit your inquiry directly to the AL QEMMA operations & support team',
+        lblTicketTopic: 'Ticket Subject',
+        lblTicketDetails: 'Message Details',
+        btnSendTicket: 'Submit Ticket',
+        lblAccountTier: 'Account Type',
+        lblPreferredCurrency: 'Base Currency'
       }
     };
 
@@ -2130,65 +2173,143 @@
     function renderFaqAccordion() {
       const container = document.getElementById('faq-accordion');
       if (!container) return;
+      const isAr = appState.lang === 'ar';
       container.innerHTML = faqData.map((item, idx) => `
-        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" ${idx === 0 ? 'open' : ''}>
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-extrabold text-sm text-aqm-navy">
-            <span>${appState.lang === 'ar' ? item.qAr : item.qEn}</span>
-            <span class="text-aqm-gold font-black text-lg group-open:rotate-45 transition">+</span>
-          </summary>
-          <p class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            ${appState.lang === 'ar' ? item.aAr : item.aEn}
-          </p>
-        </details>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button onclick="toggleFaqItem(${idx})" class="w-full px-6 py-4 text-start flex items-center justify-between gap-4 font-extrabold text-sm text-aqm-navy hover:bg-slate-50 transition">
+            <span>${isAr ? item.qAr : item.qEn}</span>
+            <span id="faq-icon-${idx}" class="text-aqm-goldDark text-lg font-black">+</span>
+          </button>
+          <div id="faq-ans-${idx}" class="hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            ${isAr ? item.aAr : item.aEn}
+          </div>
+        </div>
       `).join('');
     }
 
-    // 6. AUTHENTICATION & ROLE-BASED ACCESS CONTROL (USER VS ADMIN)
+    function toggleFaqItem(idx) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      if (!ans || !icon) return;
+      const isHidden = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function showPublicSection(sectionId) {
+      logoutToPublic();
+      if (sectionId && sectionId !== 'home') {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 6. AUTHENTICATION MODAL & ROLE-BASED ACCESS CONTROL (RBAC)
     function openAuthModal(mode = 'login') {
       appState.authMode = mode;
-      updateAuthModalUI();
+      const isReg = mode === 'register';
+      const titleEl = document.getElementById('auth-modal-title');
+      const nameField = document.getElementById('auth-name-field');
+      const switchBtn = document.getElementById('auth-switch-mode-btn');
+
+      if (titleEl) {
+        titleEl.textContent = isReg
+          ? (appState.lang === 'ar' ? 'إنشاء حساب رقمي جديد في القمة' : 'Create Your AL QEMMA Account')
+          : (appState.lang === 'ar' ? 'تسجيل الدخول إلى منصة القمة' : 'Sign In to AL QEMMA');
+      }
+      if (nameField) {
+        nameField.classList.toggle('hidden', !isReg);
+      }
+      if (switchBtn) {
+        switchBtn.textContent = isReg
+          ? (appState.lang === 'ar' ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'Already have an account? Sign In')
+          : (appState.lang === 'ar' ? 'ليس لديك حساب؟ إنشاء حساب رقمي جديد' : "Don't have an account? Create one");
+      }
+      setAuthRole('user');
       document.getElementById('auth-modal').classList.remove('hidden');
     }
 
     function toggleAuthMode() {
-      appState.authMode = appState.authMode === 'login' ? 'register' : 'login';
-      updateAuthModalUI();
+      openAuthModal(appState.authMode === 'login' ? 'register' : 'login');
     }
 
     function setAuthRole(role) {
       appState.authRole = role;
       const uBtn = document.getElementById('auth-role-user');
       const aBtn = document.getElementById('auth-role-admin');
-      if (role === 'user') {
-        uBtn.className = 'py-2 rounded-lg bg-aqm-navy text-white transition';
-        aBtn.className = 'py-2 rounded-lg text-slate-600 transition';
-        document.getElementById('auth-email').value = 'kareem.demo@alqemma.com';
+      const emailInput = document.getElementById('auth-email');
+
+      if (role === 'admin') {
+        if (aBtn) aBtn.className = 'py-2 rounded-lg bg-aqm-navy text-white transition';
+        if (uBtn) uBtn.className = 'py-2 rounded-lg text-slate-600 transition';
+        if (emailInput) emailInput.value = 'admin.governance@alqemma.com';
       } else {
-        aBtn.className = 'py-2 rounded-lg bg-aqm-gold text-aqm-navy transition';
-        uBtn.className = 'py-2 rounded-lg text-slate-600 transition';
-        document.getElementById('auth-email').value = 'admin.governance@alqemma.com';
+        if (uBtn) uBtn.className = 'py-2 rounded-lg bg-aqm-navy text-white transition';
+        if (aBtn) aBtn.className = 'py-2 rounded-lg text-slate-600 transition';
+        if (emailInput) emailInput.value = 'kareem.demo@alqemma.com';
       }
     }
 
-    function updateAuthModalUI() {
-      const isReg = appState.authMode === 'register';
-      document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
-      document.getElementById('auth-modal-title').textContent = isReg
-        ? (appState.lang === 'ar' ? 'إنشاء حساب رقمي جديد في القمة' : 'Create AL QEMMA Digital Account')
-        : (appState.lang === 'ar' ? 'تسجيل الدخول إلى منصة القمة' : 'Sign In to AL QEMMA');
-      document.getElementById('auth-switch-mode-btn').textContent = isReg
-        ? (appState.lang === 'ar' ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'Already have an account? Log In')
-        : (appState.lang === 'ar' ? 'ليس لديك حساب؟ إنشاء حساب رقمي جديد' : 'New to AL QEMMA? Create an Account');
-    }
-
-    function handleAuthSubmit(e) {
+    async function handleAuthSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('auth-email').value.trim();
       const fullName = document.getElementById('auth-fullname').value.trim();
-      if (appState.authMode === 'register' && fullName) {
-        appState.currentUser.name = fullName;
+      const accountType = document.getElementById('auth-account-type')?.value || 'Personal Global Account';
+      const preferredCurrency = document.getElementById('auth-preferred-currency')?.value || 'USD';
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (appState.authMode === 'register') {
+        const displayName = fullName || email.split('@')[0];
+        appState.currentUser.name = displayName;
+
+        // Transmit non-sensitive onboarding registration metadata to Formspree
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<span class="w-4 h-4 border-2 border-aqm-navy border-t-transparent rounded-full animate-spin"></span><span>${appState.lang === 'ar' ? 'جاري إنشاء الحساب...' : 'Creating Account...'}</span>`;
+        }
+
+        try {
+          await postToFormspree({
+            _subject: 'AL QEMMA (AQM) - New Account Registration / Onboarding',
+            form_source: 'Registration Modal',
+            full_name: displayName,
+            email: email,
+            account_type: accountType,
+            preferred_currency: preferredCurrency,
+            language: appState.lang.toUpperCase(),
+            environment: 'MVP Sandbox'
+          });
+
+          appState.adminUsers.unshift({
+            id: 'USR-' + Math.floor(110 + Math.random() * 880),
+            name: displayName,
+            email: email,
+            role: 'User',
+            kyc: 'Pending',
+            active: true
+          });
+
+          logAdminEvent(`ONBOARDING: New user registered (${email} | ${accountType}) & synced via Formspree`);
+          showToast(appState.lang === 'ar' ? 'تم تسجيل حسابك بنجاح وإرسال بيانات الانضمام!' : 'Account created and onboarding inquiry sent!', 'success');
+        } catch (err) {
+          logAdminEvent(`ONBOARDING: Local sandbox registration for ${email} (offline fallback)`);
+          showToast(appState.lang === 'ar' ? 'تم تفعيل حسابك التجريبي بنجاح' : 'Demo account activated successfully', 'success');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>${i18n[appState.lang].btnContinue}</span>`;
+          }
+        }
       }
+
       appState.currentUser.email = email;
+      const profNameEl = document.getElementById('prof-name');
+      const profEmailEl = document.getElementById('prof-email');
+      const sideNameEl = document.getElementById('user-sidebar-name');
+      if (profNameEl) profNameEl.textContent = appState.currentUser.name;
+      if (profEmailEl) profEmailEl.textContent = appState.currentUser.email;
+      if (sideNameEl) sideNameEl.textContent = appState.currentUser.name;
+
       closeModal('auth-modal');
 
       logAdminEvent(`AUTH: ${appState.authRole.toUpperCase()} session started for ${email}`);
@@ -2844,22 +2965,41 @@
           `
         },
         contact: {
-          title: 'Contact Us — تواصل مع فريق القمة',
+          title: appState.lang === 'ar' ? 'تواصل معنا — Contact AL QEMMA' : 'Contact Us — AL QEMMA Support',
           body: `
-            <form onsubmit="submitContactForm(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">الاسم الكامل / Full Name</label>
-                <input type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="أدخل اسمك" />
+            <p class="text-xs text-slate-600 mb-2">
+              ${appState.lang === 'ar'
+                ? 'أرسل استفسارك أو طلب الشراكة المؤسسية مباشرة إلى فريق القمة للخدمات المالية الرقمية:'
+                : 'Send your inquiry or enterprise partnership request directly to the AL QEMMA team:'}
+            </p>
+            <form id="corporate-contact-form" onsubmit="submitContactForm(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1">${appState.lang === 'ar' ? 'الاسم الكامل' : 'Full Name'}</label>
+                  <input type="text" id="contact-name" name="name" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold" placeholder="${appState.lang === 'ar' ? 'أدخل اسمك الكامل' : 'Enter your full name'}" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">${appState.lang === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}</label>
+                  <input type="email" id="contact-email" name="email" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono" placeholder="name@company.com" dir="ltr" />
+                </div>
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">البريد الإلكتروني / Email</label>
-                <input type="email" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="name@company.com" dir="ltr" />
+                <label class="block text-xs font-bold mb-1">${appState.lang === 'ar' ? 'نوع الاستفسار' : 'Inquiry Type'}</label>
+                <select id="contact-subject" name="inquiry_type" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-aqm-navy">
+                  <option value="General Inquiry">${appState.lang === 'ar' ? 'استفسار عام حول المنصة' : 'General Platform Inquiry'}</option>
+                  <option value="Open Banking & Bank Partnership">${appState.lang === 'ar' ? 'شراكة مصرفية / ربط API' : 'Open Banking & Bank Partnership'}</option>
+                  <option value="Cross-Border Transfers">${appState.lang === 'ar' ? 'التحويلات الدولية والعملات' : 'Cross-Border Transfers & FX'}</option>
+                  <option value="Smart Bank Statements">${appState.lang === 'ar' ? 'كشوف الحسابات الذكية والتوثيق' : 'Smart Bank Statements & Verification'}</option>
+                </select>
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">الرسالة / Message</label>
-                <textarea required rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+                <label class="block text-xs font-bold mb-1">${appState.lang === 'ar' ? 'الرسالة' : 'Message'}</label>
+                <textarea id="contact-message" name="message" required rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs" placeholder="${appState.lang === 'ar' ? 'اكتب رسالتك بالتفصيل هنا...' : 'Write your message in detail...'}"></textarea>
               </div>
-              <button type="submit" class="px-5 py-2.5 rounded-xl gold-gradient text-aqm-navy font-black text-xs">إرسال الرسالة</button>
+              <div id="contact-form-feedback" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+              <button type="submit" id="contact-submit-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl gold-gradient text-aqm-navy font-black text-xs shadow hover:opacity-95 transition flex items-center justify-center gap-2">
+                <span>${appState.lang === 'ar' ? 'إرسال الرسالة الآن' : 'Send Inquiry Now'}</span>
+              </button>
             </form>
           `
         }
@@ -2871,10 +3011,97 @@
       document.getElementById('corporate-modal').classList.remove('hidden');
     }
 
-    function submitContactForm(e) {
+    async function submitContactForm(e) {
       e.preventDefault();
-      closeModal('corporate-modal');
-      showToast(appState.lang === 'ar' ? 'تم استلام رسالتك بنجاح وسيتواصل معك فريق الدعم' : 'Message received by AL QEMMA support desk', 'success');
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value.trim();
+      const btn = document.getElementById('contact-submit-btn');
+      const feedback = document.getElementById('contact-form-feedback');
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-aqm-navy border-t-transparent rounded-full animate-spin"></span><span>${appState.lang === 'ar' ? 'جاري الإرسال...' : 'Sending...'}</span>`;
+      feedback.classList.add('hidden');
+
+      try {
+        await postToFormspree({
+          _subject: `AL QEMMA Contact: ${subject}`,
+          form_source: 'Corporate Contact Us Modal',
+          name,
+          email,
+          inquiry_type: subject,
+          message,
+          language: appState.lang.toUpperCase()
+        });
+
+        const tckId = 'TCK-' + Math.floor(500 + Math.random() * 499);
+        appState.supportTickets.unshift({
+          id: tckId,
+          user: `${name} (${email})`,
+          subject: `[${subject}] ${message}`,
+          status: 'Open'
+        });
+        logAdminEvent(`CONTACT INQUIRY: ${tckId} received from ${email} via Formspree`);
+
+        feedback.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        feedback.textContent = appState.lang === 'ar'
+          ? 'تم إرسال رسالتك بنجاح! سيتواصل معك فريق AL QEMMA قريباً.'
+          : 'Your inquiry has been sent successfully! The AL QEMMA team will contact you shortly.';
+        feedback.classList.remove('hidden');
+
+        document.getElementById('corporate-contact-form').reset();
+        showToast(appState.lang === 'ar' ? 'تم إرسال الرسالة بنجاح عبر Formspree' : 'Message delivered via Formspree', 'success');
+      } catch (err) {
+        feedback.className = 'p-3 rounded-xl text-xs font-bold bg-rose-50 border border-rose-200 text-rose-800';
+        feedback.textContent = appState.lang === 'ar'
+          ? 'تعذر إرسال الرسالة حالياً. يرجى التحقق من الاتصال والمحاولة مرة أخرى.'
+          : 'Unable to send message right now. Please check your connection and try again.';
+        feedback.classList.remove('hidden');
+        showToast(appState.lang === 'ar' ? 'حدث خطأ أثناء الإرسال' : 'Submission error occurred', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>${appState.lang === 'ar' ? 'إرسال الرسالة الآن' : 'Send Inquiry Now'}</span>`;
+      }
+    }
+
+    async function submitUserSupportTicket(e) {
+      e.preventDefault();
+      const topic = document.getElementById('user-ticket-topic').value;
+      const message = document.getElementById('user-ticket-message').value.trim();
+      const btn = document.getElementById('user-ticket-submit-btn');
+
+      if (!message) return;
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-aqm-navy border-t-transparent rounded-full animate-spin"></span>`;
+
+      try {
+        await postToFormspree({
+          _subject: `AL QEMMA User Support Ticket: ${topic}`,
+          form_source: 'User Dashboard Support Desk',
+          user_name: appState.currentUser.name,
+          user_email: appState.currentUser.email,
+          ticket_topic: topic,
+          message
+        });
+
+        const tckId = 'TCK-' + Math.floor(600 + Math.random() * 399);
+        appState.supportTickets.unshift({
+          id: tckId,
+          user: appState.currentUser.name,
+          subject: `[${topic}] ${message}`,
+          status: 'Open'
+        });
+        logAdminEvent(`SUPPORT TICKET: ${tckId} submitted by ${appState.currentUser.email} via Formspree`);
+        document.getElementById('user-ticket-message').value = '';
+        showToast(appState.lang === 'ar' ? 'تم إرسال تذكرة الدعم بنجاح!' : 'Support ticket submitted successfully!', 'success');
+      } catch (err) {
+        showToast(appState.lang === 'ar' ? 'تعذر إرسال التذكرة حالياً، حاول مرة أخرى' : 'Failed to submit ticket, please try again', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>${i18n[appState.lang].btnSendTicket}</span>`;
+      }
     }
 
     // 10. UI HELPERS (MODALS, NOTIFICATIONS, TOASTS)
